@@ -1,0 +1,258 @@
+<html>
+  <head>
+    <title>Emmett's OBOB-Select</title>
+  </head>
+  <body>
+<style>
+.over{
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 20px;
+border: 15px ridge #000000;
+border-radius: 25px;
+}
+
+a{
+text-decoration: none;
+color: black;
+}
+
+.selectone{
+font-size: 40px;
+background-color: #FFC5D3;
+border-radius: 25px;
+padding: 10px;
+transition: all .5s;
+animation: anim .3s;
+margin-top: 30px;
+}
+.selectone:hover{
+background-color: #FF93AD;
+transform: scale(1.05);
+cursor: pointer;
+box-shadow: 10px 8px #000000;
+}
+.optionsone{
+display: flex;
+flex-direction: row;
+gap: 20px;
+margin-top: 30px;
+}
+.both{
+font-size: 45px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim .5s;
+border: 0px;
+}
+
+.both:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+.inwhichbook{
+font-size: 45px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim .6s;
+border: 0px;
+}
+.inwhichbook:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+
+.content{
+font-size: 45px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim .7s;
+border: 0px;
+}
+.content:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+
+@keyframes anim{
+0%{opacity: 0; transform: translateY(30px);}
+}
+100%{opacity: 1;}
+.selecttwo{
+font-size: 40px;
+background-color: #FFC5D3;
+border-radius: 25px;
+padding: 10px;
+transition: all .5s;
+margin-top: 30px;
+animation: anim .9s;
+}
+.answerone{
+opacity: 0;
+transition: all .5s;
+margin-top: 7px;
+}
+.selectone:hover +.answerone{
+opacity: 1;
+transform: translateY(10px);
+background-color: #FDFD96;
+border-radius: 25px;
+padding: 8px;
+}
+.selecttwo:hover{
+background-color: #FF93AD;
+transform: scale(1.05);
+cursor: pointer;
+box-shadow: 10px 8px #000000;
+}
+.optionstwo{
+display: flex;
+flex-direction: row;
+gap: 40px;
+margin-top: 30px;
+}
+.eight{
+font-size: 55px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim 1.1s;
+border: 0px;
+}
+.eight:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+.sixteen{
+font-size: 55px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim 1.2s;
+border: 0px;
+}
+.thirtytwo{
+font-size: 55px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim 1.3s;
+border: 0px;
+}
+.thirtytwo:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+.sixteen:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+.answertwo{
+opacity: 0;
+transition: all .5s;
+margin-top: 7px;
+}
+.selecttwo:hover +.answertwo{
+opacity: 1;
+transform: translateY(10px);
+background-color: #FDFD96;
+border-radius: 25px;
+padding: 8px;
+}
+.start{
+font-size: 60px;
+background-color: #FFC5D3;
+border-radius: 25px;
+transition: all .5s;
+animation: anim 1.5s;
+padding: 10px;
+margin-top: 70px;
+}
+.start:hover{
+cursor: pointer;
+transform: scale(1.05);
+background-color: #FF93AD;
+box-shadow: 10px 8px #000000;
+}
+.answerthree{
+opacity: 0;
+transition: all .5s;
+margin-top: 7px;
+
+}
+.start:hover +.answerthree{
+opacity: 1;
+transform: translateY(10px);
+background-color: #FDFD96;
+border-radius: 25px;
+padding: 8px;
+}
+</style>
+<div class="over">
+<div class="selectone">Question Type</div>
+<div class="answerone">What type of question do you want to answer?</div>
+<div class="optionsone">
+<button class="both">Both</button>
+<button class="inwhichbook">In Which Book</button>
+<button class="content">Content</button>
+</div>
+<div class="selecttwo">Question Amount</div>
+<div class="answertwo">How many questions do you want to answer?</div>
+<div class="optionstwo">
+<button class="eight">8</button>
+<button class="sixteen">16</button>
+<button class="thirtytwo">32</button>
+</div>
+<a href="https://sites.google.com/view/hxes/books"><div class="start" target="_top">Select Books →</div></a>
+<div class="answerthree">Select your books next!</div>
+</div>
+<script>
+  // Select all buttons inside the optionsone div
+  const buttons = document.querySelectorAll('.optionsone button');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      // 1. Remove the border from ALL buttons first
+      buttons.forEach(btn => btn.style.border = '0px');
+      
+      // 2. Add the border ONLY to the button that was clicked
+      button.style.border = '3px solid #000000';
+    });
+  });
+const butts = document.querySelectorAll('.optionstwo button');
+
+  butts.forEach(button => {
+    button.addEventListener('click', () => {
+      // 1. Remove the border from ALL buttons first
+      butts.forEach(btn => btn.style.border = '0px');
+      
+      // 2. Add the border ONLY to the button that was clicked
+      button.style.border = '3px solid #000000';
+    });
+  });
+</script>
+</body>
+</html>
