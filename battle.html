@@ -31,13 +31,13 @@ gap: 20px;
 flex-direction: row;
 justify-content: center;
 align-items: flex-start;
-  height: 650px;
-width: 1000px;
+width: 600px;
 border-radius: 25px;
 border: 5px solid #FAFAFA;
   background-color: red;
   background-image: radial-gradient(#ffffff, #EDEDED, #DBDBDB );
 animation: anim .5s;
+padding-bottom: 30px;
 
 }
 .correct{
@@ -172,12 +172,18 @@ box-shadow: 0px 0px 10px #a9a9a9;
 }
 .timer{
 font-size: 35px;
-background-color: #FFC5D3;
+background-color: #EEE8AB;
 border-radius: 25px;
 padding: 10px;
 margin-top: 20px;
 width: 300px;
 font-weight: bold;
+transition: all .5s;
+}
+.timer:hover{
+cursor: pointer;
+transform: scale(1.05);
+box-shadow: 10px 8px #000000;
 }
 .stuff {
     display: flex;
@@ -193,15 +199,15 @@ font-weight: bold;
 margin-bottom: 23px;
 }
 .answer{
-font-size: 20px;
-padding-top: 10px;
-padding-bottom: 10px;
+font-size: 15px;
+padding-top: 14px;
 padding-left: 20px;
 padding-right: 20px;
-background-color: #FFC5D3;
+background-color: #EEE8AB;
 border-radius: 25px;
 transition: all .5s ease;
-width: 250px;
+width: 150px;
+height: 50px;
 }
 
 .answer:hover{
@@ -212,11 +218,30 @@ box-shadow: 8px 6.5px #000000;
 
 .answer.fade {
     opacity: 0;
+font-size: 15px;
+height: 50px;
 }
 
 @keyframes anim{
 0%{opacity: 0; transform: translateY(20px);}
 100%{opacity: 1;}
+}
+.timer.disappear {
+    opacity: 0;
+    transform: scale(0);
+    margin: -35px;
+    overflow: hidden;
+    transition: all .7s ease;
+}
+.answerText {
+    opacity: 1;
+    transition: opacity .3s ease;
+font-size: 15px;
+}
+
+.answerText.fade {
+    opacity: 0;
+font-size: 15px;
 }
 </style>
 
@@ -236,7 +261,9 @@ box-shadow: 8px 6.5px #000000;
 <div class="stuff">
 <div class="query">
 <div class="timer" id="timer"><b>00:15</b></div>
-<p class="answer">Click to reveal answer</p>
+<p class="answer">
+<span class="answerText">Click to reveal answer</span>
+</p>
 <div class="morestuff">
 <div class="correct">Correct</div>
 <div class="incorrect">Incorrect</div>
@@ -254,6 +281,7 @@ box-shadow: 8px 6.5px #000000;
 </div>
 </div>
 
+
 <script>
 let timeLeft = 15;
 let timerInterval;
@@ -268,7 +296,7 @@ document.getElementById("beginButton").addEventListener("click", function() {
     document.querySelector(".query").classList.add("show");
 
     let beginButton = document.getElementById("beginButton");
-beginButton.classList.add("hide");
+    beginButton.classList.add("hide");
 
     setTimeout(function() {
         beginButton.style.display = "none";
@@ -289,28 +317,47 @@ beginButton.classList.add("hide");
         if (timeLeft <= 0) {
             clearInterval(timerInterval);
             document.getElementById("timer").textContent = "Time's Up!";
+
+            setTimeout(function() {
+                document.getElementById("timer").classList.add("disappear");
+            }, 1500);
         }
 
     }, 1000);
 });
 
+
+// Answer reveal animation
 document.querySelector(".answer").addEventListener("click", function() {
 
     let answer = this;
+    let text = answer.querySelector(".answerText");
 
-    answer.classList.add("fade");
+    // Stage 1: Fade out ONLY the text
+    text.classList.add("fade");
 
     setTimeout(function() {
 
-        if (answer.textContent === "Click to reveal answer") {
-            answer.textContent = "(Any two) Writing, Painting, Mosaics (page x)";
-            answer.style.maxHeight = "150px";
+        // Stage 2: Expand or shrink the box
+        if (answer.style.width === "300px") {
+
+            answer.style.width = "150px";
+            answer.style.height = "50px";
+
+            text.textContent = "Click to reveal answer";
+
         } else {
-            answer.textContent = "Click to reveal answer";
-            answer.style.maxHeight = "150px";
+
+            answer.style.width = "300px";
+            answer.style.height = "50px";
+
+            text.textContent = "(Any two) Writing, Painting, Mosaics (page x)";
         }
 
-        answer.classList.remove("fade");
+        // Stage 3: Fade the new text back in
+        setTimeout(function() {
+            text.classList.remove("fade");
+        }, 500);
 
     }, 300);
 
