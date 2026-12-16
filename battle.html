@@ -13,7 +13,7 @@ justify-content: center;
 .title{
 font-size: 45px;
 background-color: #B3EBF2;
-padding: 10px;
+padding: 17px;
 transition: all .5s;
 border-radius: 25px;
 }
@@ -29,12 +29,13 @@ gap: 20px;
 flex-direction: row;
 justify-content: center;
 align-items: flex-start;
-  height: 550px;
+  height: 530px;
 width: 1000px;
 border-radius: 25px;
 border: 5px solid #FAFAFA;
-  background-color: red; /* For browsers that do not support gradients */
+  background-color: red;
   background-image: radial-gradient(#ffffff, #EDEDED, #DBDBDB );
+}
 .correct{
 padding: 10px;
 border-radius: 10px;
@@ -72,20 +73,37 @@ cursor: pointer;
 transform: scale(1.05);
 box-shadow: 0px 0px 20px #a9a9a9;
 }
-.query{
-background-color: #B3EBF2;
-border-radius: 25px;
-padding-left: 30px;
-padding-right: 30px;
-padding-top: 25px;
-padding-bottom: 25px;
-display: flex;
-flex-direction: row;
-width: 400px;
-gap: 20px;
-justify-content: center;
-align-items: center;
-margin-top: 25px;
+.query {
+    background-color: #B3EBF2;
+    border-radius: 25px;
+    padding: 0 30px;
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+
+    transition: opacity .5s ease,
+                max-height .5s ease,
+                padding .5s ease,
+                margin-top .5s ease,
+                visibility .5s;
+}
+
+.query.show {
+    opacity: 1;
+    visibility: visible;
+    max-height: 200px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+    margin-top: 25px;
 }
 .everything{
 display: flex;
@@ -117,20 +135,54 @@ justify-content: center;
 display: flex;
 align-items: center;
 flex-direction: column;
+
 }
 .begin{
 font-size: 30px;
 padding: 10px;
-background-color: B3EBF2;
+background-color: #B3EBF2;
 border-radius: 10px;
 width: 170px;
 margin-top: 15px;
 transition: all .5s;
+opacity: 1;
+max-height: 100px;
+}
+.begin.hide {
+    opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    border: 0;
 }
 .begin:hover{
 cursor: pointer;
 transform: scale(1.02);
 box-shadow: 0px 0px 10px #a9a9a9;
+}
+.timer{
+font-size: 35px;
+background-color: #FFC5D3;
+border-radius: 25px;
+padding: 10px;
+margin-top: 20px;
+width: 300px;
+font-weight: bold;
+}
+.stuff {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.morestuff {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+margin-bottom: 23px;
 }
 </style>
 
@@ -146,12 +198,17 @@ box-shadow: 0px 0px 10px #a9a9a9;
 </div>
 <div class="text">
 (Two Parts) What are two of Luis Manuel's hobbies?
-<div class="begin">Begin Timer</div>
+<div class="begin" id="beginButton">Begin Timer</div>
+<div class="stuff">
 <div class="query">
+<div class="timer" id="timer"><b>00:15</b></div>
+<div class="morestuff">
 <div class="correct">Correct</div>
 <div class="incorrect">Incorrect</div>
 <div class="partial">Partial</div>
 </div>
+</div>
+</div>
 
 </div>
 
@@ -161,5 +218,47 @@ box-shadow: 0px 0px 10px #a9a9a9;
 
 </div>
 </div>
+
+<script>
+let timeLeft = 15;
+let timerInterval;
+let started = false;
+
+document.getElementById("beginButton").addEventListener("click", function() {
+
+    if (started) return;
+    started = true;
+
+    // Show the timer and scoring buttons
+    document.querySelector(".query").classList.add("show");
+
+    let beginButton = document.getElementById("beginButton");
+beginButton.classList.add("hide");
+
+    setTimeout(function() {
+        beginButton.style.display = "none";
+    }, 500);
+
+    // Start countdown
+    timerInterval = setInterval(function() {
+        timeLeft--;
+
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        document.getElementById("timer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        // Stop when time runs out
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById("timer").textContent = "Time's Up!";
+        }
+
+    }, 1000);
+});
+</script>
+
 </body>
 </html>
