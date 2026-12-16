@@ -1,0 +1,165 @@
+<html>
+<head>
+<title>Emmett's OBOB-Battle</title>
+</head>
+<body>
+<style>
+.sector{
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.title{
+font-size: 45px;
+background-color: #B3EBF2;
+padding: 10px;
+transition: all .5s;
+border-radius: 25px;
+}
+.title:hover{
+transform: scale(1.05);
+box-shadow: 10px 8px #000000;
+cursor: pointer;
+}
+.box{
+ margin-top: 100px;
+display: flex;
+gap: 20px;
+flex-direction: row;
+justify-content: center;
+align-items: flex-start;
+  height: 550px;
+width: 1000px;
+border-radius: 25px;
+border: 5px solid #FAFAFA;
+  background-color: red; /* For browsers that do not support gradients */
+  background-image: radial-gradient(#ffffff, #EDEDED, #DBDBDB );
+.correct{
+padding: 10px;
+border-radius: 10px;
+background-color: #12c029;
+font-size: 25px;
+transition: transform .5s, box-shadow .7s;
+}
+.correct:hover{
+cursor: pointer;
+transform: scale(1.05);
+box-shadow: 0px 0px 20px #a9a9a9;
+}
+.incorrect{
+padding: 10px;
+border-radius: 10px;
+background-color: #f2282e;
+font-size: 25px;
+transition: transform .5s, box-shadow .7s;
+}
+.incorrect:hover{
+cursor: pointer;
+transform: scale(1.05);
+box-shadow: 0px 0px 20px #a9a9a9;
+
+}
+.partial{
+padding: 10px;
+border-radius: 10px;
+background-color: #f0dc29;
+font-size: 25px;
+transition: transform .5s, box-shadow .7s;
+}
+.partial:hover{
+cursor: pointer;
+transform: scale(1.05);
+box-shadow: 0px 0px 20px #a9a9a9;
+}
+.query{
+background-color: #B3EBF2;
+border-radius: 25px;
+padding-left: 30px;
+padding-right: 30px;
+padding-top: 25px;
+padding-bottom: 25px;
+display: flex;
+flex-direction: row;
+width: 400px;
+gap: 20px;
+justify-content: center;
+align-items: center;
+margin-top: 25px;
+}
+.everything{
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+}
+.questionbox{
+background-color: #ffffff;
+border-radius: 25px;
+padding-left: 15px;
+padding-right: 15px;
+padding-top: 5px;
+padding-bottom: 5px;
+margin-top: 20px;
+}
+.text{
+background-color: #ffffff;
+padding-top: 10px;
+padding-bottom: 20px;
+padding-left: 30px;
+padding-right: 30px;
+margin-top: 30px;
+border-radius: 25px;
+font-size: 20px;
+line-height: 40px;
+justify-content: center;
+display: flex;
+align-items: center;
+flex-direction: column;
+}
+.begin{
+font-size: 30px;
+padding: 10px;
+background-color: B3EBF2;
+border-radius: 10px;
+width: 170px;
+margin-top: 15px;
+transition: all .5s;
+}
+.begin:hover{
+cursor: pointer;
+transform: scale(1.02);
+box-shadow: 0px 0px 10px #a9a9a9;
+}
+</style>
+
+<div class="sector">
+<div class="title">Battle</div>
+<div class="box">
+
+<div class="everything">
+
+<div class="questionbox">
+<h1 class="booktitle"><b>It's All or Nothing, Vale</b></h1>
+<p class="bookauthor"><i>Andrea Beatriz Arango</i></p>
+</div>
+<div class="text">
+(Two Parts) What are two of Luis Manuel's hobbies?
+<div class="begin">Begin Timer</div>
+<div class="query">
+<div class="correct">Correct</div>
+<div class="incorrect">Incorrect</div>
+<div class="partial">Partial</div>
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+</div>
+</body>
+</html>
