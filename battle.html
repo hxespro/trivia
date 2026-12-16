@@ -243,6 +243,21 @@ font-size: 15px;
     opacity: 0;
 font-size: 15px;
 }
+.nextQuestion{
+border-radius: 10px;
+padding: 10px;
+font-size: 25px;
+background-color: #EEE8AB;
+border: none;
+transition: all .5s;
+margin-bottom: 40px;
+}
+.nextQuestion:hover{
+cursor: pointer;
+transform: scale(1.05);
+box-shadow: 10px 8px #000000;
+
+}
 </style>
 
 <div class="sector">
@@ -252,47 +267,97 @@ font-size: 15px;
 <div class="everything">
 
 <div class="questionbox">
-<h1 class="booktitle"><b>It's All or Nothing, Vale</b></h1>
-<p class="bookauthor"><i>Andrea Beatriz Arango</i></p>
+<h1 class="booktitle" id="booktitle"><b></b></h1>
+<p class="bookauthor" id="bookauthor"><i></i></p>
 </div>
 <div class="text">
-(Two Parts) What are two of Luis Manuel's hobbies?
+<div class="question" id="question"></div>
 <div class="begin" id="beginButton">Begin Timer</div>
 <div class="stuff">
 <div class="query">
 <div class="timer" id="timer"><b>00:15</b></div>
-<p class="answer">
-<span class="answerText">Click to reveal answer</span>
+<p class="answer" id="answer">
+<span class="answerText" id="answerText">Click to reveal answer</span>
 </p>
 <div class="morestuff">
 <div class="correct">Correct</div>
 <div class="incorrect">Incorrect</div>
 <div class="partial">Partial</div>
 </div>
-</div>
-</div>
 
 </div>
-
-
-
+<button id="nextQuestion" class="nextQuestion">Next Question</button>
 </div>
 
 </div>
+
+
+
 </div>
 
+</div>
+</div>
+
+ <script src="questions.js"></script>
 
 <script>
+
+let currentQuestion = 0;
+
 let timeLeft = 15;
 let timerInterval;
 let started = false;
+let answerRevealed = false;
 
+
+// LOAD QUESTION
+function loadQuestion() {
+
+ document.querySelector(".answer").style.height = "50px";
+    if (questions.length === 0) return;
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("booktitle").textContent = q.title;
+    document.getElementById("bookauthor").textContent = q.author;
+    document.getElementById("question").textContent = q.question;
+
+    document.querySelector(".answerText").textContent =
+        "Click to reveal answer";
+
+    document.querySelector(".answer").style.width = "150px";
+
+    answerRevealed = false;
+
+    // Reset timer
+    clearInterval(timerInterval);
+
+    timeLeft = 15;
+    started = false;
+
+    let timer = document.getElementById("timer");
+
+    timer.textContent = "00:15";
+    timer.classList.remove("disappear");
+
+    // Reset Begin button
+    let beginButton = document.getElementById("beginButton");
+
+    beginButton.style.display = "block";
+    beginButton.classList.remove("hide");
+
+    // Hide timer section
+    document.querySelector(".query").classList.remove("show");
+
+}
+
+
+// BEGIN TIMER
 document.getElementById("beginButton").addEventListener("click", function() {
 
     if (started) return;
     started = true;
 
-    // Show the timer and scoring buttons
     document.querySelector(".query").classList.add("show");
 
     let beginButton = document.getElementById("beginButton");
@@ -302,8 +367,8 @@ document.getElementById("beginButton").addEventListener("click", function() {
         beginButton.style.display = "none";
     }, 500);
 
-    // Start countdown
     timerInterval = setInterval(function() {
+
         timeLeft--;
 
         let minutes = Math.floor(timeLeft / 60);
@@ -313,48 +378,47 @@ document.getElementById("beginButton").addEventListener("click", function() {
             String(minutes).padStart(2, "0") + ":" +
             String(seconds).padStart(2, "0");
 
-        // Stop when time runs out
         if (timeLeft <= 0) {
+
             clearInterval(timerInterval);
+
             document.getElementById("timer").textContent = "Time's Up!";
 
             setTimeout(function() {
                 document.getElementById("timer").classList.add("disappear");
             }, 1500);
+
         }
 
     }, 1000);
+
 });
 
 
-// Answer reveal animation
+// REVEAL ANSWER
 document.querySelector(".answer").addEventListener("click", function() {
 
     let answer = this;
     let text = answer.querySelector(".answerText");
 
-    // Stage 1: Fade out ONLY the text
     text.classList.add("fade");
 
     setTimeout(function() {
 
-        // Stage 2: Expand or shrink the box
-        if (answer.style.width === "300px") {
+        if (!answerRevealed) {
 
-            answer.style.width = "150px";
-            answer.style.height = "50px";
-
-            text.textContent = "Click to reveal answer";
+            answer.style.width = "300px";
+            text.textContent = questions[currentQuestion].answer;
+            answerRevealed = true;
 
         } else {
 
-            answer.style.width = "300px";
-            answer.style.height = "50px";
+            answer.style.width = "150px";
+            text.textContent = "Click to reveal answer";
+            answerRevealed = false;
 
-            text.textContent = "(Any two) Writing, Painting, Mosaics (page x)";
         }
 
-        // Stage 3: Fade the new text back in
         setTimeout(function() {
             text.classList.remove("fade");
         }, 500);
@@ -362,7 +426,29 @@ document.querySelector(".answer").addEventListener("click", function() {
     }, 300);
 
 });
+
+
+// NEXT QUESTION
+document.getElementById("nextQuestion").addEventListener("click", function() {
+
+    if (questions.length === 0) return;
+
+    currentQuestion++;
+
+    if (currentQuestion >= questions.length) {
+        currentQuestion = 0;
+    }
+
+    loadQuestion();
+
+});
+
+
+// LOAD FIRST QUESTION
+loadQuestion();
+
 </script>
+
 
 </body>
 </html>
