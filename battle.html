@@ -29,7 +29,7 @@ gap: 20px;
 flex-direction: row;
 justify-content: center;
 align-items: flex-start;
-  height: 530px;
+  height: 600px;
 width: 1000px;
 border-radius: 25px;
 border: 5px solid #FAFAFA;
@@ -100,7 +100,7 @@ box-shadow: 0px 0px 20px #a9a9a9;
 .query.show {
     opacity: 1;
     visibility: visible;
-    max-height: 200px;
+    max-height: 300px;
     padding-top: 25px;
     padding-bottom: 25px;
     margin-top: 25px;
@@ -184,6 +184,27 @@ font-weight: bold;
     justify-content: center;
 margin-bottom: 23px;
 }
+.answer{
+font-size: 20px;
+padding-top: 10px;
+padding-bottom: 10px;
+padding-left: 20px;
+padding-right: 20px;
+background-color: #FFC5D3;
+border-radius: 25px;
+transition: all .5s ease;
+width: 250px;
+}
+
+.answer:hover{
+cursor: pointer;
+transform: scale(1.05);
+box-shadow: 8px 6.5px #000000;
+}
+
+.answer.fade {
+    opacity: 0;
+}
 </style>
 
 <div class="sector">
@@ -202,6 +223,7 @@ margin-bottom: 23px;
 <div class="stuff">
 <div class="query">
 <div class="timer" id="timer"><b>00:15</b></div>
+<p class="answer">Click to reveal answer</p>
 <div class="morestuff">
 <div class="correct">Correct</div>
 <div class="incorrect">Incorrect</div>
@@ -257,6 +279,28 @@ beginButton.classList.add("hide");
         }
 
     }, 1000);
+});
+
+document.querySelector(".answer").addEventListener("click", function() {
+
+    let answer = this;
+
+    answer.classList.add("fade");
+
+    setTimeout(function() {
+
+        if (answer.textContent === "Click to reveal answer") {
+            answer.textContent = "(Any two) Writing, Painting, Mosaics (page x)";
+            answer.style.maxHeight = "150px";
+        } else {
+            answer.textContent = "Click to reveal answer";
+            answer.style.maxHeight = "150px";
+        }
+
+        answer.classList.remove("fade");
+
+    }, 300);
+
 });
 </script>
 
