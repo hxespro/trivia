@@ -99,12 +99,33 @@ transition: all .5s;
 margin-top: 30px;
 animation: anim .9s;
 }
+  .selectthree{
+font-size: 40px;
+background-color: #FFC5D3;
+border-radius: 25px;
+padding: 10px;
+transition: all .5s;
+margin-top: 30px;
+animation: anim .9s;
+}
 .answerone{
 opacity: 0;
 transition: all .5s;
 margin-top: 7px;
 }
+  .answerfour{
+opacity: 0;
+transition: all .5s;
+margin-top: 7px;
+}
 .selectone:hover +.answerone{
+opacity: 1;
+transform: translateY(10px);
+background-color: #FDFD96;
+border-radius: 25px;
+padding: 8px;
+}
+  .selectthree:hover +.answerfour{
 opacity: 1;
 transform: translateY(10px);
 background-color: #FDFD96;
@@ -208,6 +229,51 @@ background-color: #FDFD96;
 border-radius: 25px;
 padding: 8px;
 }
+  .easy{
+font-size: 55px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim 1.3s;
+border: 0px;
+}
+.easy:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+  .medium{
+font-size: 55px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim 1.3s;
+border: 0px;
+}
+.medium:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
+  .hard{
+font-size: 55px;
+background-color: #B3EBF2;
+padding: 10px;
+border-radius: 12.5px;
+transition: transform .5s, background-color .5s;
+length: 300px;
+animation: anim 1.3s;
+border: 0px;
+}
+.hard:hover{
+transform: scale(1.05);
+background-color: #77CBDA;
+cursor: pointer;
+}
 </style>
 <div class="over">
 <div class="selectone">Question Type</div>
@@ -224,7 +290,14 @@ padding: 8px;
 <button class="sixteen">16</button>
 <button class="thirtytwo">32</button>
 </div>
-<a href="https://hxespro.github.io/trivia/books.html"><div class="start" target="_top">Select Books →</div></a>
+<div class="selectthree">Question Difficult</div>
+<div class="answerfour">How difficult do you want the questions to be?</div>
+<div class="optionsthree">
+<button class="easy">Easy</button>
+<button class="medium">Medium</button>
+<button class="hard">Hard</button>
+</div>
+a href="https://hxespro.github.io/trivia/books.html"><div class="start" target="_top">Select Books →</div></a>
 <div class="answerthree">Select your books next!</div>
 </div>
 <script>
@@ -241,6 +314,17 @@ padding: 8px;
     });
   });
 const butts = document.querySelectorAll('.optionstwo button');
+
+  butts.forEach(button => {
+    button.addEventListener('click', () => {
+      // 1. Remove the border from ALL buttons first
+      butts.forEach(btn => btn.style.border = '0px');
+      
+      // 2. Add the border ONLY to the button that was clicked
+      button.style.border = '3px solid #000000';
+    });
+  });
+  const butts = document.querySelectorAll('.optionsthree button');
 
   butts.forEach(button => {
     button.addEventListener('click', () => {
