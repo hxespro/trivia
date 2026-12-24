@@ -453,14 +453,7 @@ const savedAmount = Number(localStorage.getItem("questionAmount")) || 8;
 const savedDifficulties = (JSON.parse(localStorage.getItem("questionDifficulties")) || [])
     .map(d => d.toLowerCase());
 
-// 1. Read saved settings from localStorage
-const savedBooks = JSON.parse(localStorage.getItem("selectedBooks")) || [];
-const savedType = localStorage.getItem("questionType") || "Both";
-const savedAmount = Number(localStorage.getItem("questionAmount")) || 8;
-const savedDifficulties = (JSON.parse(localStorage.getItem("questionDifficulties")) || [])
-    .map(d => d.toLowerCase());
-
-// 2. First filter by selected books & difficulties
+// 2. Filter by selected books & difficulties
 const matchingPool = allQuestions.filter(q => {
     const matchesBook = savedBooks.length === 0 || savedBooks.includes(q.title);
     const matchesDifficulty = savedDifficulties.length === 0 ||
@@ -477,24 +470,36 @@ let questions = [];
 
 // 3. Build the final question list based on Question Type
 if (savedType.toLowerCase() === "both") {
-    const halfAmount = Math.floor(savedAmount / 2); // 4 for 8, 8 for 16, 16 for 32
+    const halfAmount = Math.floor(savedAmount / 2);
 
-    // Separate into the two types and shuffle each independently
     const iwbPool = shuffle(matchingPool.filter(q => q.type.toLowerCase() === "in which book"));
     const contentPool = shuffle(matchingPool.filter(q => q.type.toLowerCase() === "content"));
 
-    // First half: "In Which Book" | Second half: "Content"
     const firstHalf = iwbPool.slice(0, halfAmount);
     const secondHalf = contentPool.slice(0, savedAmount - firstHalf.length);
 
     questions = [...firstHalf, ...secondHalf];
 } else {
-    // Single type ("In Which Book" or "Content")
     const singlePool = shuffle(
         matchingPool.filter(q => q.type.toLowerCase() === savedType.toLowerCase())
     );
     questions = singlePool.slice(0, savedAmount);
 }
+
+// 4. Battle state & tracking variables
+let currentQuestion = 0;
+let score = 0;
+let correctTotal = 0;
+let partialTotal = 0;
+let incorrectTotal = 0;
+let battleHistory = [];
+
+let timeLeft = 15;
+let timerInterval;
+let started = false;
+let answerRevealed = false;
+let isTransitioning = false;
+let isAnswerAnimating = false;
 
 
 // LOAD QUESTION
