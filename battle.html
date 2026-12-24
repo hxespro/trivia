@@ -218,13 +218,14 @@ margin-bottom: 23px;
 .answer{
 font-size: 15px;
 padding-top: 14px;
+padding-bottom: 14px;
 padding-left: 20px;
 padding-right: 20px;
 background-color: #EEE8AB;
 border-radius: 25px;
-transition: all 1s ease;
+transition: all .7s ease;
 width: 150px;
-height: 50px;
+height: auto;
 }
 
 .answer:hover{
@@ -579,8 +580,8 @@ document.querySelector(".answer").addEventListener("click", function() {
 
         setTimeout(function() {
             text.classList.remove("fade");
-        }, 200);
-    }, 200);
+        }, 700);
+    }, 700);
 });
 
 // SHOW CUSTOM RESULTS SCREEN
