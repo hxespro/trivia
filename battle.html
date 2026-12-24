@@ -32,7 +32,7 @@ cursor: pointer;
     align-items: flex-start;
 
     width: 600px;
-    height: 650px;
+    min-height: 650px;
 
     border-radius: 25px;
     border: 5px solid #FAFAFA;
@@ -297,7 +297,7 @@ box-shadow: 10px 8px #000000;
 </div>
 
 </div>
-<button id="nextQuestion" class="nextQuestion">Next Question</button>
+
 </div>
 
 </div>
@@ -312,8 +312,8 @@ box-shadow: 10px 8px #000000;
  <script src="questions.js"></script>
 
 <script>
-
 let currentQuestion = 0;
+let score = 0;
 
 let timeLeft = 15;
 let timerInterval;
@@ -323,8 +323,6 @@ let answerRevealed = false;
 
 // LOAD QUESTION
 function loadQuestion() {
-
- document.querySelector(".answer").style.height = "50px";
     if (questions.length === 0) return;
 
     let q = questions[currentQuestion];
@@ -333,39 +331,36 @@ function loadQuestion() {
     document.getElementById("bookauthor").textContent = q.author;
     document.getElementById("question").textContent = q.question;
 
-    document.querySelector(".answerText").textContent =
-        "Click to reveal answer";
+    const answerBox = document.querySelector(".answer");
+    const answerText = document.querySelector(".answerText");
 
-    document.querySelector(".answer").style.width = "150px";
+    answerText.textContent = "Click to reveal answer";
+    answerText.classList.remove("fade");
+    answerBox.style.width = "150px";
 
     answerRevealed = false;
 
     // Reset timer
     clearInterval(timerInterval);
-
     timeLeft = 15;
     started = false;
 
     let timer = document.getElementById("timer");
-
     timer.textContent = "00:15";
     timer.classList.remove("disappear");
 
     // Reset Begin button
     let beginButton = document.getElementById("beginButton");
-
     beginButton.style.display = "block";
     beginButton.classList.remove("hide");
 
-    // Hide timer section
+    // Hide timer & grading section until Begin Timer is clicked
     document.querySelector(".query").classList.remove("show");
-
 }
 
 
 // BEGIN TIMER
 document.getElementById("beginButton").addEventListener("click", function() {
-
     if (started) return;
     started = true;
 
@@ -379,7 +374,6 @@ document.getElementById("beginButton").addEventListener("click", function() {
     }, 500);
 
     timerInterval = setInterval(function() {
-
         timeLeft--;
 
         let minutes = Math.floor(timeLeft / 60);
@@ -390,75 +384,77 @@ document.getElementById("beginButton").addEventListener("click", function() {
             String(seconds).padStart(2, "0");
 
         if (timeLeft <= 0) {
-
             clearInterval(timerInterval);
-
             document.getElementById("timer").textContent = "Time's Up!";
 
             setTimeout(function() {
                 document.getElementById("timer").classList.add("disappear");
             }, 1500);
-
         }
-
     }, 1000);
-
 });
 
 
 // REVEAL ANSWER
 document.querySelector(".answer").addEventListener("click", function() {
-
     let answer = this;
     let text = answer.querySelector(".answerText");
 
     text.classList.add("fade");
 
     setTimeout(function() {
-
         if (!answerRevealed) {
-
             answer.style.width = "300px";
             text.textContent = questions[currentQuestion].answer;
             answerRevealed = true;
-
         } else {
-
             answer.style.width = "150px";
             text.textContent = "Click to reveal answer";
             answerRevealed = false;
-
         }
 
         setTimeout(function() {
             text.classList.remove("fade");
-        }, 500);
-
+        }, 300);
     }, 300);
-
 });
 
 
-// NEXT QUESTION
-document.getElementById("nextQuestion").addEventListener("click", function() {
-
+// ADVANCE TO NEXT QUESTION WHEN GRADING BUTTONS ARE CLICKED
+function goToNextQuestion(pointsEarned) {
     if (questions.length === 0) return;
 
+    clearInterval(timerInterval);
+    score += pointsEarned;
     currentQuestion++;
 
     if (currentQuestion >= questions.length) {
+        localStorage.setItem("finalScore", score);
+        alert(`Battle Complete! Final Score: ${score}`);
         currentQuestion = 0;
+        score = 0;
     }
 
     loadQuestion();
+}
 
+document.querySelector(".correct").addEventListener("click", function() {
+    goToNextQuestion(5);
+});
+
+document.querySelector(".partial").addEventListener("click", function() {
+    goToNextQuestion(3);
+});
+
+document.querySelector(".incorrect").addEventListener("click", function() {
+    goToNextQuestion(0);
 });
 
 
 // LOAD FIRST QUESTION
 loadQuestion();
-
 </script>
+
 
 
 </body>
