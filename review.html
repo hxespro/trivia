@@ -25,7 +25,7 @@
       }
       .assistant{
         font-size: 40px;
-        margin-top: 40px;
+        margin-top: 80px;
       }
       .final{
         font-size: 50px;
@@ -84,16 +84,105 @@
         transform: scale(1.05);
         box-shadow: 5px 4px #000000;
       }
+      .question-list{
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 600px;
+        max-width: 90vw;
+      }
+      .review-card {
+        background-image: radial-gradient(#ffffff, #EDEDED, #DBDBDB);
+        border-radius: 25px;
+        padding: 15px;
+        transition: all .5s ease;
+      }
+      .review-card:hover {
+        transform: scale(1.05);
+        box-shadow: 6px 4.5px #000000;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .status-tag {
+        padding: 6px 14px;
+        border-radius: 10px;
+      }
+      .card-question {
+        font-size: 22px;
+        margin: 12px 0;
+      }
+      .card-answer {
+        font-size: 18px;
+        background-color: #FFEE8C;
+        padding: 10px 15px;
+        border-radius: 15px;
+        display: inline-block;
+      }
     </style>
     <div class="selector">
       <div class="title">Battle Review</div>
       <div class="assistant">Your Final Score:</div>
-      <div class="final">0/0</div>
+      <div class="final" id="finalScore">0/0</div>
+      
       <div class="row">
-        <div class="correct">Correct: 0</div>
-        <div class="partial">Partially Correct: 0</div>
-        <div class="incorrect">Incorrect: 0</div>
+        <div class="correct" id="correctTotal">Correct: 0</div>
+        <div class="partial" id="partialTotal">Partially Correct: 0</div>
+        <div class="incorrect" id="incorrectTotal">Incorrect: 0</div>
       </div>
+
+      <div class="question-list" id="questionList"></div>
     </div>
+    <script>
+      // 1. Grab the saved battle from localStorage
+      const latestBattle = JSON.parse(localStorage.getItem("latestBattle"));
+
+      if (latestBattle) {
+        // 2. Update the score and counts in your existing boxes
+        document.getElementById("finalScore").textContent =
+          `${latestBattle.score}/${latestBattle.maxPoints}`;
+        document.getElementById("correctTotal").textContent =
+          `Correct: ${latestBattle.correct}`;
+        document.getElementById("partialTotal").textContent =
+          `Partially Correct: ${latestBattle.partial}`;
+        document.getElementById("incorrectTotal").textContent =
+          `Incorrect: ${latestBattle.incorrect}`;
+
+        // 3. Create a card for each question answered in the battle
+        const questionList = document.getElementById("questionList");
+
+        latestBattle.questions.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "review-card";
+
+          // Match your exact pill colors
+          let tagColor = "#DA2C43"; // Incorrect red
+          if (item.status === "Correct") tagColor = "#50C878";
+          else if (item.status === "Partial") tagColor = "#FFD32C";
+
+          card.innerHTML = `
+            <div class="card-top">
+              <span>${item.title} — <i>${item.author}</i></span>
+              <span class="status-tag" style="background-color: ${tagColor};">
+                ${item.status} (+${item.points})
+              </span>
+            </div>
+            <div class="card-question"><strong>Q${index + 1}:</strong> ${item.question}</div>
+            <div class="card-answer"><strong>Answer:</strong> ${item.answer}</div>
+          `;
+
+          questionList.appendChild(card);
+        });
+      } else {
+        document.getElementById("questionList").innerHTML =
+          `<div class="review-card"><div class="card-question">No battle saved yet—finish a battle first!</div></div>`;
+      }
+    </script>
   </body>
 </html>
