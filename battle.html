@@ -316,9 +316,9 @@ box-shadow: 10px 8px #000000;
 <script>
 // 1. Read saved settings from localStorage (with safe defaults)
 const savedBooks = JSON.parse(localStorage.getItem("selectedBooks")) || [];
-const savedType = localStorage.getItem("questionType") || "Both";
-const savedDifficulty = localStorage.getItem("questionDifficulty") || "Easy";
-const savedAmount = Number(localStorage.getItem("questionAmount")) || 16;
+const savedType = localStorage.getItem("questionType") || "Content";
+const savedDifficulty = localStorage.getItem("questionDifficulty") || "Medium";
+const savedAmount = Number(localStorage.getItem("questionAmount")) || 8;
 
 // 2. Filter allQuestions by selected books, type, and difficulty
 let questions = allQuestions.filter(q => {
