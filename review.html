@@ -18,13 +18,82 @@
         margin-top: 20px;
         transition: all .5s ease;
       }
-      .title{
+      .title:hover{
         transform: scale(1.05);
         box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+      .assistant{
+        font-size: 40px;
+        margin-top: 40px;
+      }
+      .final{
+        font-size: 50px;
+        margin-top: 15px;
+        border-radius: 25px;
+        padding: 15px;
+        background-color: #FFEE8C;
+        transition: all .5s;
+      }
+      .final:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+      .row{
+        margin-top: 15px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+      }
+      .correct{
+        background-color: #50C878;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 30px;
+        transition: all .5s;
+      }
+      .correct:hover{
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 5px 4px #000000;
+      }
+      .incorrect{
+        background-color: #DA2C43;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 30px;
+        transition: all .5s;
+      }
+      .incorrect:hover{
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 5px 4px #000000;
+      }
+      .partial{
+        background-color: #FFD32C;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 30px;
+        transition: all .5s;
+      }
+      .partial:hover{
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 5px 4px #000000;
       }
     </style>
     <div class="selector">
       <div class="title">Battle Review</div>
+      <div class="assistant">Your Final Score:</div>
+      <div class="final">0/0</div>
+      <div class="row">
+        <div class="correct">Correct: 0</div>
+        <div class="incorrect">Incorrect: 0</div>
+        <div class="partial">Partially Correct: 0</div>
+      </div>
     </div>
   </body>
 </html>
