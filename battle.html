@@ -40,6 +40,7 @@ cursor: pointer;
 
     background-image: radial-gradient(#ffffff, #EDEDED, #DBDBDB);
     animation: anim .5s;
+    margin: 10px;
 }
 .correct{
 padding: 10px;
@@ -313,6 +314,25 @@ box-shadow: 10px 8px #000000;
  <script src="questions.js"></script>
 
 <script>
+// 1. Read saved settings from localStorage (with safe defaults)
+const savedBooks = JSON.parse(localStorage.getItem("selectedBooks")) || [];
+const savedType = localStorage.getItem("questionType") || "Both";
+const savedDifficulty = localStorage.getItem("questionDifficulty") || "Easy";
+const savedAmount = Number(localStorage.getItem("questionAmount")) || 16;
+
+// 2. Filter allQuestions by selected books, type, and difficulty
+let questions = allQuestions.filter(q => {
+    const matchesBook = savedBooks.length === 0 || savedBooks.includes(q.title);
+    const matchesType = savedType === "Both" || q.type.toLowerCase() === savedType.toLowerCase();
+    const matchesDifficulty = q.difficulty.toLowerCase() === savedDifficulty.toLowerCase();
+
+    return matchesBook && matchesType && matchesDifficulty;
+});
+
+// 3. Shuffle matching questions randomly and limit to 8, 16, or 32
+questions.sort(() => Math.random() - 0.5);
+questions = questions.slice(0, savedAmount);
+
 let currentQuestion = 0;
 let score = 0;
 
@@ -324,12 +344,26 @@ let answerRevealed = false;
 
 // LOAD QUESTION
 function loadQuestion() {
-    if (questions.length === 0) return;
+    if (questions.length === 0) {
+        document.getElementById("booktitle").textContent = "No Matching Questions";
+        document.getElementById("bookauthor").textContent = "";
+        document.getElementById("question").textContent =
+            "No questions matched your selected books, type, and difficulty. Go back and select more options!";
+        document.getElementById("beginButton").style.display = "none";
+        return;
+    }
 
     let q = questions[currentQuestion];
 
-    document.getElementById("booktitle").textContent = q.title;
-    document.getElementById("bookauthor").textContent = q.author;
+    // Hide book title & author on "In Which Book" questions so it doesn't give away the answer
+    if (q.type.toLowerCase() === "in which book") {
+        document.getElementById("booktitle").textContent = "In Which Book...?";
+        document.getElementById("bookauthor").textContent = "";
+    } else {
+        document.getElementById("booktitle").textContent = q.title;
+        document.getElementById("bookauthor").textContent = q.author;
+    }
+
     document.getElementById("question").textContent = q.question;
 
     const answerBox = document.querySelector(".answer");
@@ -400,14 +434,19 @@ document.getElementById("beginButton").addEventListener("click", function() {
 document.querySelector(".answer").addEventListener("click", function() {
     let answer = this;
     let text = answer.querySelector(".answerText");
+    let q = questions[currentQuestion];
 
     text.classList.add("fade");
 
     setTimeout(function() {
         if (!answerRevealed) {
             answer.style.width = "300px";
-            text.textContent = questions[currentQuestion].answer;
+            text.textContent = q.answer;
             answerRevealed = true;
+
+            // Reveal the book title & author once the answer is shown
+            document.getElementById("booktitle").textContent = q.title;
+            document.getElementById("bookauthor").textContent = q.author;
         } else {
             answer.style.width = "150px";
             text.textContent = "Click to reveal answer";
@@ -430,8 +469,9 @@ function goToNextQuestion(pointsEarned) {
     currentQuestion++;
 
     if (currentQuestion >= questions.length) {
+        const maxPoints = questions.length * 5;
         localStorage.setItem("finalScore", score);
-        alert(`Battle Complete! Final Score: ${score}`);
+        alert(`Battle Complete! Final Score: ${score} / ${maxPoints}`);
         currentQuestion = 0;
         score = 0;
     }
@@ -455,6 +495,7 @@ document.querySelector(".incorrect").addEventListener("click", function() {
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
