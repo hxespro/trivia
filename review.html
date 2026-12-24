@@ -4,6 +4,10 @@
   </head>
   <body>
     <style>
+     a{
+       text-decoration: none;
+       color: black;
+     }
       .selector{
         display: flex;
         flex-direction: column;
@@ -189,12 +193,26 @@
         padding: 15px;
         transition: all .5s;
         margin-top: 40px;
+        margin-bottom: 40px;
       }
       .return:hover{
         transform: scale(1.05);
         box-shadow: 10px 8px #000000;
         cursor: pointer;
       }
+      .accordion-wrapper {
+  display: grid;
+  grid-template-rows: 0fr; /* 0px height when closed */
+  transition: grid-template-rows 0.4s ease, margin-top 0.4s ease;
+  margin-top: 0;
+  width: 600px;
+  max-width: 90vw;
+}
+
+.accordion-wrapper.open {
+  grid-template-rows: 1fr; /* expands smoothly to exact content height */
+  margin-top: 40px;
+}
     </style>
     <div class="selector">
       <div class="title">Battle Review</div>
@@ -207,15 +225,17 @@
         <div class="incorrect" id="incorrectTotal">Incorrect: 0</div>
       </div>
       <div class="breakdown">↓ Your Question Breakdown ↓</div>
+      <div class="accordion-wrapper" id="accordionWrapper">
       <div class="question-list" id="questionList">
         <div class="other">
         <div class="contentCorrect" id="contentCorrect">Content: 0/0</div>
         <div class="iwbCorrect" id="iwbCorrect">In Which Book: 0/0</div>
         </div>
       </div>
+      </div>
       <a href="https://hxespro.github.io/trivia/select.html"><div class="return">Battle Again</div></a>
     </div>
-    <script>
+<script>
   const latestBattle = JSON.parse(localStorage.getItem("latestBattle"));
 
   if (latestBattle) {
@@ -278,17 +298,19 @@
       `<div class="review-card"><div class="card-question">No battle saved yet—finish a battle first!</div></div>`;
   }
 
-  // 4. Toggle Question Breakdown open/closed
+  // 4. Toggle the accordion wrapper open/closed (0px height when closed)
   const breakdownBtn = document.querySelector(".breakdown");
-  const listEl = document.getElementById("questionList");
+  const accordionWrapper = document.getElementById("accordionWrapper");
 
   breakdownBtn.addEventListener("click", () => {
-    const isOpen = listEl.classList.toggle("open");
+    const isOpen = accordionWrapper.classList.toggle("open");
     breakdownBtn.textContent = isOpen
       ? "↑ Hide Question Breakdown ↑"
       : "↓ Your Question Breakdown ↓";
   });
 </script>
+
+
 
   </body>
 </html>
