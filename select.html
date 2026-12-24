@@ -220,7 +220,6 @@ box-shadow: 10px 8px #000000;
 opacity: 0;
 transition: all .5s;
 margin-top: 7px;
-gap: 40px
 }
 .start:hover +.answerthree{
 opacity: 1;
@@ -228,6 +227,12 @@ transform: translateY(10px);
 background-color: #FDFD96;
 border-radius: 25px;
 padding: 8px;
+}
+  .optionsthree{
+display: flex;
+flex-direction: row;
+gap: 40px;
+margin-top: 30px;
 }
   .easy{
 font-size: 55px;
@@ -335,6 +340,7 @@ const butts = document.querySelectorAll('.optionstwo button');
       button.style.border = '3px solid #000000';
     });
   });
+  
 </script>
 </body>
 </html>
