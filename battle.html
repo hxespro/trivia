@@ -457,7 +457,6 @@ const savedDifficulties = (JSON.parse(localStorage.getItem("questionDifficulties
 const savedBooks = JSON.parse(localStorage.getItem("selectedBooks")) || [];
 const savedType = localStorage.getItem("questionType") || "Both";
 const savedAmount = Number(localStorage.getItem("questionAmount")) || 8;
-const savedAmount = Number(localStorage.getItem("questionDifficulty")) || "Medium";
 const savedDifficulties = (JSON.parse(localStorage.getItem("questionDifficulties")) || [])
     .map(d => d.toLowerCase());
 
