@@ -448,15 +448,17 @@ box-shadow: 10px 8px #000000;
 <script>
 // 1. Read saved settings from localStorage (with safe defaults)
 const savedBooks = JSON.parse(localStorage.getItem("selectedBooks")) || [];
-const savedType = localStorage.getItem("questionType") || "Content";
-const savedDifficulty = localStorage.getItem("questionDifficulty") || "Medium";
+const savedType = localStorage.getItem("questionType") || "Both";
 const savedAmount = Number(localStorage.getItem("questionAmount")) || 8;
+const savedDifficulties = (JSON.parse(localStorage.getItem("questionDifficulties")) || [])
+    .map(d => d.toLowerCase());
 
-// 2. Filter allQuestions by selected books, type, and difficulty
+// 2. Filter allQuestions by selected books, type, and ANY of the selected difficulties
 let questions = allQuestions.filter(q => {
     const matchesBook = savedBooks.length === 0 || savedBooks.includes(q.title);
     const matchesType = savedType === "Both" || q.type.toLowerCase() === savedType.toLowerCase();
-    const matchesDifficulty = q.difficulty.toLowerCase() === savedDifficulty.toLowerCase();
+    const matchesDifficulty = savedDifficulties.length === 0 ||
+        savedDifficulties.includes(q.difficulty.toLowerCase());
 
     return matchesBook && matchesType && matchesDifficulty;
 });
@@ -470,7 +472,7 @@ let score = 0;
 let correctTotal = 0;
 let partialTotal = 0;
 let incorrectTotal = 0;
-let battleHistory = []; // Stores each question & result for review.html
+let battleHistory = [];
 
 let timeLeft = 15;
 let timerInterval;
@@ -485,7 +487,7 @@ function loadQuestion() {
         document.getElementById("booktitle").textContent = "No Matching Questions";
         document.getElementById("bookauthor").textContent = "";
         document.getElementById("question").textContent =
-            "No questions matched your selected books, type, and difficulty. Go back and select more options!";
+            "No questions matched your selected books, type, and difficulties. Go back and select more options!";
         document.getElementById("beginButton").style.display = "none";
         document.getElementById("questionCounter").textContent = "Question 0 / 0";
         return;
@@ -638,7 +640,6 @@ function showResults() {
         message.textContent = "Come back once you've read the books.";
     }
 
-    // Save the entire completed battle to localStorage
     const latestGame = {
         date: new Date().toLocaleDateString(),
         score: score,
@@ -673,7 +674,6 @@ function goToNextQuestion(pointsEarned) {
         incorrectTotal++;
     }
 
-    // Record this question's details and result
     const currentQ = questions[currentQuestion];
     battleHistory.push({
         title: currentQ.title,
@@ -716,6 +716,7 @@ document.querySelector(".incorrect").addEventListener("click", function() {
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
