@@ -50,7 +50,7 @@ padding: 10px;
 border-radius: 10px;
 background-color: #12c029;
 font-size: 25px;
-transition: transform .5s, box-shadow .7s;
+transition: all .7s ease;
 }
 .correct:hover{
 cursor: pointer;
@@ -62,7 +62,7 @@ padding: 10px;
 border-radius: 10px;
 background-color: #f2282e;
 font-size: 25px;
-transition: transform .5s, box-shadow .7s;
+transition: all .7s ease;
 }
 .incorrect:hover{
 cursor: pointer;
@@ -75,7 +75,7 @@ padding: 10px;
 border-radius: 10px;
 background-color: #f0dc29;
 font-size: 25px;
-transition: transform .5s, box-shadow .7s;
+transition: all .7s ease;
 }
 .partial:hover{
 cursor: pointer;
@@ -99,11 +99,8 @@ box-shadow: 0px 0px 20px #a9a9a9;
     margin-top: 0;
     overflow: hidden;
 
-    transition: opacity .5s ease,
-                max-height .5s ease,
-                padding .5s ease,
-                margin-top .5s ease,
-                visibility .5s;
+   transition: all .7s ease;
+
 }
 
 .query.show {
@@ -158,6 +155,8 @@ text-align: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
+    transition: all .7s ease;
+
 }
 .begin{
 font-size: 30px;
@@ -180,6 +179,7 @@ animation: anim .9s;
     margin-top: 0;
     margin-bottom: 0;
     border: 0;
+    transition: all .7s ease;
 }
 .begin:hover{
 cursor: pointer;
@@ -251,7 +251,7 @@ height: 50px;
 }
 .answerText {
     opacity: 1;
-    transition: opacity .3s ease;
+    transition: all .7s ease;
 font-size: 15px;
 }
 
@@ -288,7 +288,6 @@ box-shadow: 10px 8px #000000;
     padding: 8px 18px;
     border-radius: 20px;
     background-color: #B3EBF2;
-    border: 2px solid #000000;
 }
 .results-screen{
      display: none;
@@ -327,21 +326,40 @@ box-shadow: 10px 8px #000000;
     padding: 8px 14px;
     border-radius: 12px;
 }
+    .stat-pill:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+    }
 .result-btn {
     font-size: 20px;
     padding: 12px 20px;
     border-radius: 15px;
-    border: 2px solid #000000;
     background-color: #B3EBF2;
     cursor: pointer;
     text-decoration: none;
     color: #000000;
-    transition: transform .3s, box-shadow .3s;
+    transition: transform .5s, box-shadow .5s;
 }
     .result-btn:hover {
     transform: scale(1.05);
-    box-shadow: 6px 5px #000000;
+    box-shadow: 10px 8px #000000;
 }
+    .review{
+        font-size: 20px;
+    padding: 12px 20px;
+    border-radius: 15px;
+    background-color: #B3EBF2;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000000;
+    transition: transform .5s, box-shadow .5s;
+        margin-top: 10px;
+    }
+    .message{
+        font-size: 20px;
+        margin-top: 10px;
+        
+    }
 </style>
 
 <div class="sector">
@@ -384,6 +402,7 @@ box-shadow: 10px 8px #000000;
  <div class="results-screen" id="resultsScreen">
       <h2 class="results-title">Battle Complete!</h2>
       <div class="final-score" id="finalScoreDisplay">0/0</div>
+     <div class="message" id="message"></div>
 
       <div class="stats-row">
         <span class="stat-pill" style="background-color: #12c029;" id="correctCount">Correct: 0</span>
@@ -394,6 +413,7 @@ box-shadow: 10px 8px #000000;
       <div class="results-buttons">
         <a href="https://hxespro.github.io/trivia/select.html"><div class="result-btn" id="playAgainBtn">Play Again</div></a>
       </div>
+     <div class="review">Review Battle</div>
     </div>
 </div>
 </div>
@@ -559,15 +579,34 @@ document.querySelector(".answer").addEventListener("click", function() {
 // SHOW CUSTOM RESULTS SCREEN
 function showResults() {
     const maxPoints = questions.length * 5;
-    document.getElementById("finalScoreDisplay").textContent = `${score} / ${maxPoints}`;
+    const scoreDisplay = document.getElementById("finalScoreDisplay");
+    const message = document.getElementById("message");
+
+    scoreDisplay.textContent = `${score} / ${maxPoints}`;
     document.getElementById("correctCount").textContent = `Correct: ${correctTotal}`;
     document.getElementById("partialCount").textContent = `Partial: ${partialTotal}`;
     document.getElementById("incorrectCount").textContent = `Incorrect: ${incorrectTotal}`;
+
+    // Calculate percentage so it works for 8, 16, 32, or any number of questions
+    const percent = maxPoints > 0 ? (score / maxPoints) * 100 : 0;
+
+    if (percent === 100) {
+        message.textContent = "Perfect Score! You're OBOB state material. Keep it up!";
+    } else if (percent >= 80) {
+        message.textContent = "Decent job, but practice more and you can do even better!";
+    } else if (percent >= 50) {
+        message.textContent = "Good for a warm-up, but you need to do better if you want to win.";
+    } else if (percent > 0) {
+        message.textContent = "Read for details, and not just the obvious ones.";
+    } else {
+        message.textContent = "Come back once you've read the books.";
+    }
 
     // Hide the question screen and reveal your resultsScreen div
     document.querySelector(".everything").style.display = "none";
     document.getElementById("resultsScreen").style.display = "flex";
 }
+
 
 
 // ADVANCE TO NEXT QUESTION WHEN GRADING BUTTONS ARE CLICKED
