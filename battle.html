@@ -470,6 +470,7 @@ let score = 0;
 let correctTotal = 0;
 let partialTotal = 0;
 let incorrectTotal = 0;
+let battleHistory = []; // Stores each question & result for review.html
 
 let timeLeft = 15;
 let timerInterval;
@@ -612,7 +613,7 @@ document.querySelector(".answer").addEventListener("click", function() {
     }, 200);
 });
 
-// SHOW CUSTOM RESULTS SCREEN
+// SHOW CUSTOM RESULTS SCREEN & SAVE LATEST GAME
 function showResults() {
     const maxPoints = questions.length * 5;
     const scoreDisplay = document.getElementById("finalScoreDisplay");
@@ -637,11 +638,23 @@ function showResults() {
         message.textContent = "Come back once you've read the books.";
     }
 
+    // Save the entire completed battle to localStorage
+    const latestGame = {
+        date: new Date().toLocaleDateString(),
+        score: score,
+        maxPoints: maxPoints,
+        correct: correctTotal,
+        partial: partialTotal,
+        incorrect: incorrectTotal,
+        questions: battleHistory
+    };
+    localStorage.setItem("latestBattle", JSON.stringify(latestGame));
+
     document.querySelector(".everything").style.display = "none";
     document.getElementById("resultsScreen").style.display = "flex";
 }
 
-// ADVANCE TO NEXT QUESTION (Closes .query FIRST, then loads next question)
+// ADVANCE TO NEXT QUESTION (Records result, closes .query FIRST, then loads next question)
 function goToNextQuestion(pointsEarned) {
     if (questions.length === 0 || isTransitioning) return;
     isTransitioning = true;
@@ -649,9 +662,28 @@ function goToNextQuestion(pointsEarned) {
     clearInterval(timerInterval);
     score += pointsEarned;
 
-    if (pointsEarned === 5) correctTotal++;
-    else if (pointsEarned === 3) partialTotal++;
-    else incorrectTotal++;
+    let status = "Incorrect";
+    if (pointsEarned === 5) {
+        correctTotal++;
+        status = "Correct";
+    } else if (pointsEarned === 3) {
+        partialTotal++;
+        status = "Partial";
+    } else {
+        incorrectTotal++;
+    }
+
+    // Record this question's details and result
+    const currentQ = questions[currentQuestion];
+    battleHistory.push({
+        title: currentQ.title,
+        author: currentQ.author,
+        type: currentQ.type,
+        question: currentQ.question,
+        answer: currentQ.answer,
+        status: status,
+        points: pointsEarned
+    });
 
     currentQuestion++;
 
@@ -684,6 +716,7 @@ document.querySelector(".incorrect").addEventListener("click", function() {
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
