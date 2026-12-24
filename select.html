@@ -231,7 +231,7 @@ padding: 8px;
   .optionsthree{
 display: flex;
 flex-direction: row;
-gap: 40px;
+gap: 20px;
 margin-top: 30px;
 }
   .easy{
@@ -302,45 +302,37 @@ cursor: pointer;
 <button class="medium">Medium</button>
 <button class="hard">Hard</button>
 </div>
-<a href="https://hxespro.github.io/trivia/books.html"><div class="start" target="_top">Select Books →</div></a>
+<!-- Fixed link around the Select Books button -->
+<a href="https://hxespro.github.io/trivia/books.html">
+  <div class="start">Select Books →</div>
+</a>
 <div class="answerthree">Select your books next!</div>
 </div>
+
 <script>
-  // Select all buttons inside the optionsone div
-  const buttons = document.querySelectorAll('.optionsone button');
+  // Helper function to handle border highlight + saving to localStorage
+  function setupChoiceGroup(selector, storageKey) {
+    const groupButtons = document.querySelectorAll(selector);
 
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      // 1. Remove the border from ALL buttons first
-      buttons.forEach(btn => btn.style.border = '0px');
-      
-      // 2. Add the border ONLY to the button that was clicked
-      button.style.border = '3px solid #000000';
-    });
-  });
-const butts = document.querySelectorAll('.optionstwo button');
+    groupButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // 1. Reset borders in this group
+        groupButtons.forEach(btn => btn.style.border = '0px');
 
-  butts.forEach(button => {
-    button.addEventListener('click', () => {
-      // 1. Remove the border from ALL buttons first
-      butts.forEach(btn => btn.style.border = '0px');
-      
-      // 2. Add the border ONLY to the button that was clicked
-      button.style.border = '3px solid #000000';
-    });
-  });
-  const time = document.querySelectorAll('.optionsthree button');
+        // 2. Highlight clicked button
+        button.style.border = '3px solid #000000';
 
-  butts.forEach(button => {
-    button.addEventListener('click', () => {
-      // 1. Remove the border from ALL buttons first
-      butts.forEach(btn => btn.style.border = '0px');
-      
-      // 2. Add the border ONLY to the button that was clicked
-      button.style.border = '3px solid #000000';
+        // 3. Save the button's text (e.g., "Both", "16", "Medium")
+        localStorage.setItem(storageKey, button.textContent.trim());
+      });
     });
-  });
-  
+  }
+
+  // Set up all three rows
+  setupChoiceGroup('.optionsone button', 'questionType');
+  setupChoiceGroup('.optionstwo button', 'questionAmount');
+  setupChoiceGroup('.optionsthree button', 'questionDifficulty');
 </script>
+
 </body>
 </html>
