@@ -506,13 +506,14 @@ function loadQuestion() {
 
     document.getElementById("question").textContent = q.question;
 
-    // Reset answer box cleanly
+    // Reset answer box cleanly to starting dimensions
     const answerBox = document.querySelector(".answer");
     const answerText = document.querySelector(".answerText");
 
     answerText.textContent = "Click to reveal answer";
     answerText.classList.remove("fade");
-    answerBox.classList.remove("expanded");
+    answerBox.style.width = "160px";
+    answerBox.style.height = "50px";
     answerRevealed = false;
     isAnswerAnimating = false;
 
@@ -559,7 +560,7 @@ document.getElementById("beginButton").addEventListener("click", function() {
     }, 1000);
 });
 
-// REVEAL ANSWER (1. Text disappears -> 2. Box grows -> 3. Answer reappears)
+// REVEAL ANSWER (1. Text disappears -> 2. Box grows to exact height -> 3. Answer reappears)
 document.querySelector(".answer").addEventListener("click", function() {
     if (questions.length === 0 || isTransitioning || isAnswerAnimating) return;
     isAnswerAnimating = true;
@@ -572,22 +573,37 @@ document.querySelector(".answer").addEventListener("click", function() {
     text.classList.add("fade");
 
     setTimeout(function() {
-        // STEP 2: Swap text while invisible & expand/shrink box (350ms)
         if (!answerRevealed) {
+            // STEP 2A: Temporarily disable transitions to measure exact target height at 310px wide
+            answer.style.transition = "none";
+            answer.style.width = "310px";
+            answer.style.height = "auto";
             text.textContent = q.answer;
-            answer.classList.add("expanded");
-            answerRevealed = true;
 
-            // Reveal book title & author once the answer is shown
+            const targetHeight = Math.max(50, answer.scrollHeight) + "px";
+
+            // Snap back to 160px x 50px while text is still invisible
+            answer.style.width = "160px";
+            answer.style.height = "50px";
+            answer.offsetHeight; // force reflow
+
+            // Re-enable transitions and animate smoothly to final dimensions
+            answer.style.transition = "";
+            answer.style.width = "310px";
+            answer.style.height = targetHeight;
+
+            answerRevealed = true;
             document.getElementById("booktitle").textContent = q.title;
             document.getElementById("bookauthor").textContent = q.author;
         } else {
+            // STEP 2B: Shrink smoothly back to button size
             text.textContent = "Click to reveal answer";
-            answer.classList.remove("expanded");
+            answer.style.width = "160px";
+            answer.style.height = "50px";
             answerRevealed = false;
         }
 
-        // STEP 3: Wait for box to finish resizing, then fade text back in
+        // STEP 3: Wait for box to finish resizing (350ms), then fade text back in
         setTimeout(function() {
             text.classList.remove("fade");
             isAnswerAnimating = false;
@@ -668,6 +684,7 @@ document.querySelector(".incorrect").addEventListener("click", function() {
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
