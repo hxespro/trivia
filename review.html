@@ -40,8 +40,40 @@
         box-shadow: 10px 8px #000000;
         cursor: pointer;
       }
-      .row{
+      .other{
         margin-top: 30px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+      }
+      .contentCorrect{
+        background-color: #DAB1DA;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 30px;
+        transition: all .5s;
+      }
+      .contentCorrect:hover{
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 5px 4px #000000;
+      }
+      .iwbCorrect{
+        background-color: #B1DAB1;
+        border-radius: 10px;
+        padding: 10px;
+        font-size: 30px;
+        transition: all .5s;
+      }
+      .iwbCorrect:hover{
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 5px 4px #000000;
+      }
+      .row{
+        margin-top: 10px;
         display: flex;
         flex-direction: row;
         justify-content: center;
@@ -153,7 +185,10 @@
       <div class="title">Battle Review</div>
       <div class="assistant">Your Final Score:</div>
       <div class="final" id="finalScore">0/0</div>
-      
+      <div class="other">
+        <div class="contentCorrect">Content: 0/0</div>
+        <div class="iwbCorrect">In Which Book: 0/0</div>
+      </div>
       <div class="row">
         <div class="correct" id="correctTotal">Correct: 0</div>
         <div class="partial" id="partialTotal">Partially Correct: 0</div>
