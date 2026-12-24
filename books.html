@@ -256,15 +256,59 @@ cursor: pointer;
 <a href="https://hxespro.github.io/trivia/battle.html" target="_top"><div class="go">Start Battle →</div></a>
 </div>
 <script>
-  // Grab all images inside both book rows
   const bookImages = document.querySelectorAll('.bookslist img, .listtwo img');
+  const startBattleLink = document.querySelector('a[href*="battle.html"]');
+  const selectAllBtn = document.getElementById('selectAllBtn');
 
-  // Add a click listener to each book cover
+  // 1. Save all currently selected book titles to localStorage
+  function saveSelectedBooks() {
+    const selectedElements = document.querySelectorAll('.bookslist img.selected, .listtwo img.selected');
+    const selectedTitles = Array.from(selectedElements).map(img => img.title);
+    localStorage.setItem('selectedBooks', JSON.stringify(selectedTitles));
+  }
+
+  // 2. Restore any previously saved books when the page loads
+  function loadSavedBooks() {
+    const savedBooks = JSON.parse(localStorage.getItem('selectedBooks')) || [];
+    bookImages.forEach(img => {
+      if (savedBooks.includes(img.title)) {
+        img.classList.add('selected');
+      }
+    });
+  }
+
+  // 3. Toggle selection and save whenever a book cover is clicked
   bookImages.forEach(book => {
     book.addEventListener('click', function() {
       this.classList.toggle('selected');
+      saveSelectedBooks();
     });
   });
+
+  // 4. Optional: Handle "Select All" button if present on the page
+  if (selectAllBtn) {
+    selectAllBtn.addEventListener('click', () => {
+      const allSelected = Array.from(bookImages).every(img => img.classList.contains('selected'));
+      bookImages.forEach(img => img.classList.toggle('selected', !allSelected));
+      selectAllBtn.textContent = allSelected ? 'Select All Books' : 'Deselect All';
+      saveSelectedBooks();
+    });
+  }
+
+  // 5. Prevent starting the battle if 0 books are selected
+  if (startBattleLink) {
+    startBattleLink.addEventListener('click', (event) => {
+      const selectedBooks = JSON.parse(localStorage.getItem('selectedBooks')) || [];
+      if (selectedBooks.length === 0) {
+        event.preventDefault();
+        alert('Please select at least one book before starting the battle!');
+      }
+    });
+  }
+
+  // Run on page load
+  loadSavedBooks();
 </script>
+
 </body>
 </html>
