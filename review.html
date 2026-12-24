@@ -85,13 +85,22 @@
         box-shadow: 5px 4px #000000;
       }
       .question-list{
-        margin-top: 40px;
+        margin-top: 0;
         display: flex;
         flex-direction: column;
         gap: 20px;
         width: 600px;
         max-width: 90vw;
+        opacity: 0;
+        transition: all .5s;
+        overflow: hidden;
       }
+      .question-list.open {
+  opacity: 1;
+  margin-top: 40px;
+  overflow: visible; /* allows card hover shadows to show cleanly */
+  transform: translateY(20px);
+}
       .review-card {
         background-image: radial-gradient(#ffffff, #EDEDED, #DBDBDB);
         border-radius: 25px;
@@ -101,6 +110,7 @@
       .review-card:hover {
         transform: scale(1.05);
         box-shadow: 6px 4.5px #000000;
+        cursor: pointer;
       }
       .card-top {
         display: flex;
@@ -125,6 +135,19 @@
         border-radius: 15px;
         display: inline-block;
       }
+      .breakdown{
+        font-size: 30px;
+        background-color: #B3EBF2;
+        padding: 15px;
+        border-radius: 25px;
+        transition: all;
+        margin-top: 30px;
+      }
+      .breakdown:hover{
+        cursor: pointer;
+        box-shadow: 10px 8px #000000;
+        transform: scale(1.05);
+      }
     </style>
     <div class="selector">
       <div class="title">Battle Review</div>
@@ -136,7 +159,7 @@
         <div class="partial" id="partialTotal">Partially Correct: 0</div>
         <div class="incorrect" id="incorrectTotal">Incorrect: 0</div>
       </div>
-
+      <div class="breakdown">↓ Your Question Breakdown ↓</div>
       <div class="question-list" id="questionList"></div>
     </div>
     <script>
@@ -183,6 +206,17 @@
         document.getElementById("questionList").innerHTML =
           `<div class="review-card"><div class="card-question">No battle saved yet—finish a battle first!</div></div>`;
       }
+      const breakdownBtn = document.querySelector(".breakdown");
+const listEl = document.getElementById("questionList");
+
+breakdownBtn.addEventListener("click", () => {
+  const isOpen = listEl.classList.toggle("open");
+
+  // Flip the arrows on the button so the user knows it's open or closed
+  breakdownBtn.textContent = isOpen
+    ? "↑ Hide Question Breakdown ↑"
+    : "↓ Your Question Breakdown ↓";
+});
     </script>
   </body>
 </html>
