@@ -1,4 +1,4 @@
-const questions = [
+const allQuestions = [
     {
         title: "Saving Sunshine",
         author: "Saadia Faruqi and Shazleen Khan",
