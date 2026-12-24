@@ -239,6 +239,10 @@ box-shadow: 8px 6.5px #000000;
 font-size: 15px;
 height: 50px;
 }
+    .answer.expanded {
+    width: 310px;
+    max-height: 200px; /* lets tall multi-line answers grow smoothly */
+}
 
 @keyframes anim{
 0%{opacity: 0; transform: translateY(20px);}
@@ -253,7 +257,7 @@ height: 50px;
 }
 .answerText {
     opacity: 1;
-    transition: all .7s ease;
+    transition: all .2s ease;
 font-size: 15px;
 }
 
@@ -472,6 +476,7 @@ let timerInterval;
 let started = false;
 let answerRevealed = false;
 let isTransitioning = false;
+let isAnswerAnimating = false;
 
 // LOAD QUESTION
 function loadQuestion() {
@@ -507,8 +512,9 @@ function loadQuestion() {
 
     answerText.textContent = "Click to reveal answer";
     answerText.classList.remove("fade");
-    answerBox.style.width = "150px";
+    answerBox.classList.remove("expanded");
     answerRevealed = false;
+    isAnswerAnimating = false;
 
     // Reset timer
     clearInterval(timerInterval);
@@ -553,34 +559,40 @@ document.getElementById("beginButton").addEventListener("click", function() {
     }, 1000);
 });
 
-// REVEAL ANSWER
+// REVEAL ANSWER (1. Text disappears -> 2. Box grows -> 3. Answer reappears)
 document.querySelector(".answer").addEventListener("click", function() {
-    if (questions.length === 0 || isTransitioning) return;
+    if (questions.length === 0 || isTransitioning || isAnswerAnimating) return;
+    isAnswerAnimating = true;
 
     let answer = this;
     let text = answer.querySelector(".answerText");
     let q = questions[currentQuestion];
 
+    // STEP 1: Fade out current text (200ms)
     text.classList.add("fade");
 
     setTimeout(function() {
+        // STEP 2: Swap text while invisible & expand/shrink box (350ms)
         if (!answerRevealed) {
-            answer.style.width = "300px";
             text.textContent = q.answer;
+            answer.classList.add("expanded");
             answerRevealed = true;
 
-            // Reveal the book title & author once the answer is shown
+            // Reveal book title & author once the answer is shown
             document.getElementById("booktitle").textContent = q.title;
             document.getElementById("bookauthor").textContent = q.author;
         } else {
-            answer.style.width = "150px";
             text.textContent = "Click to reveal answer";
+            answer.classList.remove("expanded");
             answerRevealed = false;
         }
 
+        // STEP 3: Wait for box to finish resizing, then fade text back in
         setTimeout(function() {
             text.classList.remove("fade");
-        }, 200);
+            isAnswerAnimating = false;
+        }, 350);
+
     }, 200);
 });
 
@@ -656,6 +668,7 @@ document.querySelector(".incorrect").addEventListener("click", function() {
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
