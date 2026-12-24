@@ -419,6 +419,9 @@ questions = questions.slice(0, savedAmount);
 
 let currentQuestion = 0;
 let score = 0;
+let correctTotal = 0;
+let partialTotal = 0;
+let incorrectTotal = 0;
 
 let timeLeft = 15;
 let timerInterval;
@@ -434,11 +437,12 @@ function loadQuestion() {
         document.getElementById("question").textContent =
             "No questions matched your selected books, type, and difficulty. Go back and select more options!";
         document.getElementById("beginButton").style.display = "none";
+        document.getElementById("questionCounter").textContent = "Question 0 / 0";
         return;
-    
     }
+
     document.getElementById("questionCounter").textContent =
-    `Question ${currentQuestion + 1} / ${questions.length}`;
+        `Question ${currentQuestion + 1} / ${questions.length}`;
 
     let q = questions[currentQuestion];
 
@@ -519,6 +523,8 @@ document.getElementById("beginButton").addEventListener("click", function() {
 
 // REVEAL ANSWER
 document.querySelector(".answer").addEventListener("click", function() {
+    if (questions.length === 0) return;
+
     let answer = this;
     let text = answer.querySelector(".answerText");
     let q = questions[currentQuestion];
@@ -547,23 +553,38 @@ document.querySelector(".answer").addEventListener("click", function() {
 });
 
 
+// SHOW CUSTOM RESULTS SCREEN
+function showResults() {
+    const maxPoints = questions.length * 5;
+    document.getElementById("finalScoreDisplay").textContent = `${score} / ${maxPoints}`;
+    document.getElementById("correctCount").textContent = `Correct: ${correctTotal}`;
+    document.getElementById("partialCount").textContent = `Partial: ${partialTotal}`;
+    document.getElementById("incorrectCount").textContent = `Incorrect: ${incorrectTotal}`;
+
+    // Hide the question screen and reveal your resultsScreen div
+    document.querySelector(".everything").style.display = "none";
+    document.getElementById("resultsScreen").style.display = "flex";
+}
+
+
 // ADVANCE TO NEXT QUESTION WHEN GRADING BUTTONS ARE CLICKED
 function goToNextQuestion(pointsEarned) {
     if (questions.length === 0) return;
 
     clearInterval(timerInterval);
     score += pointsEarned;
+
+    if (pointsEarned === 5) correctTotal++;
+    else if (pointsEarned === 3) partialTotal++;
+    else incorrectTotal++;
+
     currentQuestion++;
 
     if (currentQuestion >= questions.length) {
-        const maxPoints = questions.length * 5;
-        localStorage.setItem("finalScore", score);
-        alert(`Battle Complete! Final Score: ${score} / ${maxPoints}`);
-        currentQuestion = 0;
-        score = 0;
+        showResults();
+    } else {
+        loadQuestion();
     }
-
-    loadQuestion();
 }
 
 document.querySelector(".correct").addEventListener("click", function() {
@@ -582,6 +603,7 @@ document.querySelector(".incorrect").addEventListener("click", function() {
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
