@@ -41,7 +41,7 @@
         cursor: pointer;
       }
       .other{
-        margin-top: 30px;
+        margin-top: 20px;
         display: flex;
         flex-direction: row;
         justify-content: center;
@@ -73,7 +73,7 @@
         box-shadow: 5px 4px #000000;
       }
       .row{
-        margin-top: 40px;
+        margin-top: 30px;
         display: flex;
         flex-direction: row;
         justify-content: center;
@@ -181,78 +181,113 @@
         box-shadow: 10px 8px #000000;
         transform: scale(1.05);
       }
+      .return{
+        font-size: 40px;
+        background-color: #B3EBF2;
+        border-radius: 25px;
+        padding: 15px;
+        transition: all .5s;
+        margin-top: 40px;
+      }
+      .return:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
     </style>
     <div class="selector">
       <div class="title">Battle Review</div>
       <div class="assistant">Your Final Score:</div>
       <div class="final" id="finalScore">0/0</div>
-      <div class="other">
-        <div class="contentCorrect">Content: 0/0</div>
-        <div class="iwbCorrect">In Which Book: 0/0</div>
-      </div>
+    
       <div class="row">
         <div class="correct" id="correctTotal">Correct: 0</div>
         <div class="partial" id="partialTotal">Partially Correct: 0</div>
         <div class="incorrect" id="incorrectTotal">Incorrect: 0</div>
       </div>
       <div class="breakdown">↓ Your Question Breakdown ↓</div>
-      <div class="question-list" id="questionList"></div>
+      <div class="question-list" id="questionList">
+        <div class="other">
+        <div class="contentCorrect" id="contentCorrect">Content: 0/0</div>
+        <div class="iwbCorrect" id="iwbCorrect">In Which Book: 0/0</div>
+        </div>
+      </div>
+      <a href="https://hxespro.github.io/trivia/select.html"><div class="return">Battle Again</div></a>
     </div>
     <script>
-      // 1. Grab the saved battle from localStorage
-      const latestBattle = JSON.parse(localStorage.getItem("latestBattle"));
+  const latestBattle = JSON.parse(localStorage.getItem("latestBattle"));
 
-      if (latestBattle) {
-        // 2. Update the score and counts in your existing boxes
-        document.getElementById("finalScore").textContent =
-          `${latestBattle.score}/${latestBattle.maxPoints}`;
-        document.getElementById("correctTotal").textContent =
-          `Correct: ${latestBattle.correct}`;
-        document.getElementById("partialTotal").textContent =
-          `Partially Correct: ${latestBattle.partial}`;
-        document.getElementById("incorrectTotal").textContent =
-          `Incorrect: ${latestBattle.incorrect}`;
+  if (latestBattle) {
+    // 1. Update overall score and Correct / Partial / Incorrect pills
+    document.getElementById("finalScore").textContent =
+      `${latestBattle.score}/${latestBattle.maxPoints}`;
+    document.getElementById("correctTotal").textContent =
+      `Correct: ${latestBattle.correct}`;
+    document.getElementById("partialTotal").textContent =
+      `Partially Correct: ${latestBattle.partial}`;
+    document.getElementById("incorrectTotal").textContent =
+      `Incorrect: ${latestBattle.incorrect}`;
 
-        // 3. Create a card for each question answered in the battle
-        const questionList = document.getElementById("questionList");
+    // 2. Calculate & update Content and In Which Book totals
+    const contentQuestions = latestBattle.questions.filter(
+      q => q.type && q.type.toLowerCase() === "content"
+    );
+    const contentCorrectCount = contentQuestions.filter(
+      q => q.status === "Correct"
+    ).length;
 
-        latestBattle.questions.forEach((item, index) => {
-          const card = document.createElement("div");
-          card.className = "review-card";
+    const iwbQuestions = latestBattle.questions.filter(
+      q => q.type && q.type.toLowerCase() === "in which book"
+    );
+    const iwbCorrectCount = iwbQuestions.filter(
+      q => q.status === "Correct"
+    ).length;
 
-          // Match your exact pill colors
-          let tagColor = "#DA2C43"; // Incorrect red
-          if (item.status === "Correct") tagColor = "#50C878";
-          else if (item.status === "Partial") tagColor = "#FFD32C";
+    document.getElementById("contentCorrect").textContent =
+      `Content: ${contentCorrectCount}/${contentQuestions.length}`;
+    document.getElementById("iwbCorrect").textContent =
+      `In Which Book: ${iwbCorrectCount}/${iwbQuestions.length}`;
 
-          card.innerHTML = `
-            <div class="card-top">
-              <span>${item.title} — <i>${item.author}</i></span>
-              <span class="status-tag" style="background-color: ${tagColor};">
-                ${item.status} (+${item.points})
-              </span>
-            </div>
-            <div class="card-question"><strong>Q${index + 1}:</strong> ${item.question}</div>
-            <div class="card-answer"><strong>Answer:</strong> ${item.answer}</div>
-          `;
+    // 3. Create a card for each question answered in the battle
+    const questionList = document.getElementById("questionList");
 
-          questionList.appendChild(card);
-        });
-      } else {
-        document.getElementById("questionList").innerHTML =
-          `<div class="review-card"><div class="card-question">No battle saved yet—finish a battle first!</div></div>`;
-      }
-      const breakdownBtn = document.querySelector(".breakdown");
-const listEl = document.getElementById("questionList");
+    latestBattle.questions.forEach((item, index) => {
+      const card = document.createElement("div");
+      card.className = "review-card";
 
-breakdownBtn.addEventListener("click", () => {
-  const isOpen = listEl.classList.toggle("open");
+      let tagColor = "#DA2C43"; // Incorrect red
+      if (item.status === "Correct") tagColor = "#50C878";
+      else if (item.status === "Partial") tagColor = "#FFD32C";
 
-  // Flip the arrows on the button so the user knows it's open or closed
-  breakdownBtn.textContent = isOpen
-    ? "↑ Hide Question Breakdown ↑"
-    : "↓ Your Question Breakdown ↓";
-});
-    </script>
+      card.innerHTML = `
+        <div class="card-top">
+          <span>${item.title} — <i>${item.author}</i></span>
+          <span class="status-tag" style="background-color: ${tagColor};">
+            ${item.status} (+${item.points})
+          </span>
+        </div>
+        <div class="card-question"><strong>Q${index + 1}:</strong> ${item.question}</div>
+        <div class="card-answer"><strong>Answer:</strong> ${item.answer}</div>
+      `;
+
+      questionList.appendChild(card);
+    });
+  } else {
+    document.getElementById("questionList").innerHTML =
+      `<div class="review-card"><div class="card-question">No battle saved yet—finish a battle first!</div></div>`;
+  }
+
+  // 4. Toggle Question Breakdown open/closed
+  const breakdownBtn = document.querySelector(".breakdown");
+  const listEl = document.getElementById("questionList");
+
+  breakdownBtn.addEventListener("click", () => {
+    const isOpen = listEl.classList.toggle("open");
+    breakdownBtn.textContent = isOpen
+      ? "↑ Hide Question Breakdown ↑"
+      : "↓ Your Question Breakdown ↓";
+  });
+</script>
+
   </body>
 </html>
