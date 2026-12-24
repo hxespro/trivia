@@ -317,29 +317,78 @@ cursor: pointer;
 </div>
 
 <script>
-  // Helper function to handle border highlight + saving to localStorage
-  function setupChoiceGroup(selector, storageKey) {
+  // 1. Single-select setup (Question Type & Question Amount)
+  function setupSingleChoice(selector, storageKey) {
     const groupButtons = document.querySelectorAll(selector);
+    const savedValue = localStorage.getItem(storageKey);
 
     groupButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        // 1. Reset borders in this group
-        groupButtons.forEach(btn => btn.style.border = '0px');
+      const btnText = button.textContent.trim();
 
-        // 2. Highlight clicked button
+      // Restore highlight if previously saved
+      if (savedValue === btnText) {
         button.style.border = '3px solid #000000';
+      }
 
-        // 3. Save the button's text (e.g., "Both", "16", "Medium")
-        localStorage.setItem(storageKey, button.textContent.trim());
+      button.addEventListener('click', () => {
+        groupButtons.forEach(btn => btn.style.border = '0px');
+        button.style.border = '3px solid #000000';
+        localStorage.setItem(storageKey, btnText);
       });
     });
   }
 
-  // Set up all three rows
-  setupChoiceGroup('.optionsone button', 'questionType');
-  setupChoiceGroup('.optionstwo button', 'questionAmount');
-  setupChoiceGroup('.optionsthree button', 'questionDifficulty');
+  // 2. Multi-select setup (Question Difficulty)
+  function setupMultiDifficulty(selector, storageKey) {
+    const diffButtons = document.querySelectorAll(selector);
+    const savedDiffs = JSON.parse(localStorage.getItem(storageKey)) || [];
+
+    diffButtons.forEach(button => {
+      const btnText = button.textContent.trim();
+
+      // Restore highlights for any previously saved difficulties
+      if (savedDiffs.includes(btnText)) {
+        button.classList.add('active-diff');
+        button.style.border = '3px solid #000000';
+      }
+
+      button.addEventListener('click', () => {
+        button.classList.toggle('active-diff');
+        button.style.border = button.classList.contains('active-diff')
+          ? '3px solid #000000'
+          : '0px';
+
+        // Save all currently selected difficulties as an array
+        const selectedDiffs = Array.from(diffButtons)
+          .filter(btn => btn.classList.contains('active-diff'))
+          .map(btn => btn.textContent.trim());
+
+        localStorage.setItem(storageKey, JSON.stringify(selectedDiffs));
+      });
+    });
+  }
+
+  // Initialize all three groups
+  setupSingleChoice('.optionsone button', 'questionType');
+  setupSingleChoice('.optionstwo button', 'questionAmount');
+  setupMultiDifficulty('.optionsthree button', 'questionDifficulties');
+
+  // 3. Optional: Warn user if they click "Select Books →" without picking all 3 categories
+  const selectBooksLink = document.querySelector('a[href*="books.html"]');
+  if (selectBooksLink) {
+    selectBooksLink.addEventListener('click', (event) => {
+      const type = localStorage.getItem('questionType');
+      const amount = localStorage.getItem('questionAmount');
+      const diffs = JSON.parse(localStorage.getItem('questionDifficulties')) || [];
+
+      if (!type || !amount || diffs.length === 0) {
+        event.preventDefault();
+        alert('Please select a Question Type, Question Amount, and at least one Difficulty!');
+      }
+    });
+  }
 </script>
+
 
 </body>
 </html>
