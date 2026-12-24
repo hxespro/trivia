@@ -169,6 +169,7 @@ transition: all .5s;
 opacity: 1;
 max-height: 100px;
 animation: anim .9s;
+    overflow: hidden;
 
 }
 .begin.hide {
@@ -178,8 +179,7 @@ animation: anim .9s;
     padding-bottom: 0;
     margin-top: 0;
     margin-bottom: 0;
-    border: 0;
-    transition: all .7s ease;
+    pointer-events: none; /* stops clicks while invisible */
 }
 .begin:hover{
 cursor: pointer;
@@ -312,7 +312,6 @@ box-shadow: 10px 8px #000000;
     background-color: #EEE8AB;
     padding: 15px 30px;
     border-radius: 20px;
-    border: 3px solid #000000;
     margin: 10px 0 20px 0;
 }
     .stats-row {
@@ -324,7 +323,9 @@ box-shadow: 10px 8px #000000;
 }
     .stat-pill {
     padding: 8px 14px;
+        transition: all .5s ease;
     border-radius: 12px;
+    margin-top: 10px;
 }
     .stat-pill:hover{
         transform: scale(1.05);
@@ -338,7 +339,7 @@ box-shadow: 10px 8px #000000;
     cursor: pointer;
     text-decoration: none;
     color: #000000;
-    transition: transform .5s, box-shadow .5s;
+    transition: all .5s;
 }
     .result-btn:hover {
     transform: scale(1.05);
@@ -354,6 +355,11 @@ box-shadow: 10px 8px #000000;
     color: #000000;
     transition: transform .5s, box-shadow .5s;
         margin-top: 10px;
+    }
+    .review:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
     }
     .message{
         font-size: 20px;
@@ -450,7 +456,7 @@ let timeLeft = 15;
 let timerInterval;
 let started = false;
 let answerRevealed = false;
-
+let isTransitioning = false;
 
 // LOAD QUESTION
 function loadQuestion() {
@@ -480,13 +486,13 @@ function loadQuestion() {
 
     document.getElementById("question").textContent = q.question;
 
+    // Reset answer box cleanly
     const answerBox = document.querySelector(".answer");
     const answerText = document.querySelector(".answerText");
 
     answerText.textContent = "Click to reveal answer";
     answerText.classList.remove("fade");
     answerBox.style.width = "150px";
-
     answerRevealed = false;
 
     // Reset timer
@@ -498,29 +504,18 @@ function loadQuestion() {
     timer.textContent = "00:15";
     timer.classList.remove("disappear");
 
-    // Reset Begin button
+    // Smoothly bring back the Begin Timer button
     let beginButton = document.getElementById("beginButton");
-    beginButton.style.display = "block";
     beginButton.classList.remove("hide");
-
-    // Hide timer & grading section until Begin Timer is clicked
-    document.querySelector(".query").classList.remove("show");
 }
 
-
-// BEGIN TIMER
+// BEGIN TIMER (Hides Begin button, opens .query)
 document.getElementById("beginButton").addEventListener("click", function() {
-    if (started) return;
+    if (started || isTransitioning) return;
     started = true;
 
+    document.getElementById("beginButton").classList.add("hide");
     document.querySelector(".query").classList.add("show");
-
-    let beginButton = document.getElementById("beginButton");
-    beginButton.classList.add("hide");
-
-    setTimeout(function() {
-        beginButton.style.display = "none";
-    }, 500);
 
     timerInterval = setInterval(function() {
         timeLeft--;
@@ -543,10 +538,9 @@ document.getElementById("beginButton").addEventListener("click", function() {
     }, 1000);
 });
 
-
 // REVEAL ANSWER
 document.querySelector(".answer").addEventListener("click", function() {
-    if (questions.length === 0) return;
+    if (questions.length === 0 || isTransitioning) return;
 
     let answer = this;
     let text = answer.querySelector(".answerText");
@@ -571,10 +565,9 @@ document.querySelector(".answer").addEventListener("click", function() {
 
         setTimeout(function() {
             text.classList.remove("fade");
-        }, 300);
-    }, 300);
+        }, 200);
+    }, 200);
 });
-
 
 // SHOW CUSTOM RESULTS SCREEN
 function showResults() {
@@ -587,7 +580,6 @@ function showResults() {
     document.getElementById("partialCount").textContent = `Partial: ${partialTotal}`;
     document.getElementById("incorrectCount").textContent = `Incorrect: ${incorrectTotal}`;
 
-    // Calculate percentage so it works for 8, 16, 32, or any number of questions
     const percent = maxPoints > 0 ? (score / maxPoints) * 100 : 0;
 
     if (percent === 100) {
@@ -602,16 +594,14 @@ function showResults() {
         message.textContent = "Come back once you've read the books.";
     }
 
-    // Hide the question screen and reveal your resultsScreen div
     document.querySelector(".everything").style.display = "none";
     document.getElementById("resultsScreen").style.display = "flex";
 }
 
-
-
-// ADVANCE TO NEXT QUESTION WHEN GRADING BUTTONS ARE CLICKED
+// ADVANCE TO NEXT QUESTION (Closes .query FIRST, then loads next question)
 function goToNextQuestion(pointsEarned) {
-    if (questions.length === 0) return;
+    if (questions.length === 0 || isTransitioning) return;
+    isTransitioning = true;
 
     clearInterval(timerInterval);
     score += pointsEarned;
@@ -622,11 +612,18 @@ function goToNextQuestion(pointsEarned) {
 
     currentQuestion++;
 
-    if (currentQuestion >= questions.length) {
-        showResults();
-    } else {
-        loadQuestion();
-    }
+    // Step 1: Collapse .query smoothly first
+    document.querySelector(".query").classList.remove("show");
+
+    // Step 2: Wait for .query to finish closing, then swap question and bring back Begin Timer
+    setTimeout(function() {
+        if (currentQuestion >= questions.length) {
+            showResults();
+        } else {
+            loadQuestion();
+        }
+        isTransitioning = false;
+    }, 350);
 }
 
 document.querySelector(".correct").addEventListener("click", function() {
@@ -641,10 +638,10 @@ document.querySelector(".incorrect").addEventListener("click", function() {
     goToNextQuestion(0);
 });
 
-
 // LOAD FIRST QUESTION
 loadQuestion();
 </script>
+
 
 
 
