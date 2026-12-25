@@ -255,14 +255,16 @@
 
   if (latestBattle) {
     const totalQuestions = latestBattle.questions.length;
+    const percent = latestBattle.maxPoints > 0
+  ? Math.round((latestBattle.score / latestBattle.maxPoints) * 100)
+  : 0;
 
 
 
     // 1. Update overall score and Correct / Partial / Incorrect pills
     document.getElementById("finalScore").textContent =
       `${latestBattle.score}/${latestBattle.maxPoints}`;
-    document.getElementById("questionScore").textContent =
-  `${Math.round(latestBattle.score / latestBattle.maxPoints) * 100}%`;
+    document.getElementById("questionScore").textContent = `${percent}%`;
     document.getElementById("correctTotal").textContent =
       `Correct: ${latestBattle.correct}`;
     document.getElementById("partialTotal").textContent =
