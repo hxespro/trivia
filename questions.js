@@ -177,14 +177,7 @@ const allQuestions = [
         answer: "Cleopatra (page 4)",
         difficulty: "Easy"
     },
-    {
-        title: "Saving Sunshine",
-        author: "Saadia Faruqi and Shazleen Khan",
-        question: "What are the 3 s's?",
-        type: "Content",
-        answer: "Sick, Secret, Serious (page 132)",
-        difficulty: "Easy"
-    },
+
     {
         title: "Saving Sunshine",
         author: "Saadia Faruqi and Shazleen Khan",
@@ -192,7 +185,7 @@ const allQuestions = [
         type: "Content",
         answer: "Modern-day Iran (page 4)",
         difficulty: "Hard"
-    },
+    }
     
     
     
