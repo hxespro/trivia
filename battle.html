@@ -219,12 +219,12 @@ margin-bottom: 23px;
 font-size: 15px;
 padding-top: 14px;
 padding-bottom: 14px;
-padding-left: 20px;
-padding-right: 20px;
+padding-left: 18px;
+padding-right: 18px;
 background-color: #EEE8AB;
 border-radius: 25px;
 transition: all .7s ease;
-width: 150px;
+width: 180px;
 height: 50px;
 box-sizing: border-box;
 
@@ -542,7 +542,7 @@ function loadQuestion() {
 
     answerText.textContent = "Click to reveal answer";
     answerText.classList.remove("fade");
-    answerBox.style.width = "160px";
+    answerBox.style.width = "180px";
     answerBox.style.height = "50px";
     answerRevealed = false;
     isAnswerAnimating = false;
@@ -606,20 +606,20 @@ document.querySelector(".answer").addEventListener("click", function() {
         if (!answerRevealed) {
             // STEP 2A: Temporarily disable transitions to measure exact target height at 310px wide
             answer.style.transition = "none";
-            answer.style.width = "310px";
+            answer.style.width = "340px";
             answer.style.height = "auto";
             text.textContent = q.answer;
 
             const targetHeight = Math.max(50, answer.scrollHeight) + "px";
 
             // Snap back to 160px x 50px while text is still invisible
-            answer.style.width = "160px";
+            answer.style.width = "180px";
             answer.style.height = "50px";
             answer.offsetHeight; // force reflow
 
             // Re-enable transitions and animate smoothly to final dimensions
             answer.style.transition = "";
-            answer.style.width = "310px";
+            answer.style.width = "340px";
             answer.style.height = targetHeight;
 
             answerRevealed = true;
@@ -628,7 +628,7 @@ document.querySelector(".answer").addEventListener("click", function() {
         } else {
             // STEP 2B: Shrink smoothly back to button size
             text.textContent = "Click to reveal answer";
-            answer.style.width = "160px";
+            answer.style.width = "180px";
             answer.style.height = "50px";
             answerRevealed = false;
         }
@@ -637,7 +637,7 @@ document.querySelector(".answer").addEventListener("click", function() {
         setTimeout(function() {
             text.classList.remove("fade");
             isAnswerAnimating = false;
-        }, 550);
+        }, 750);
 
     }, 200);
 });
