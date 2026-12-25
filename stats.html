@@ -4,6 +4,10 @@
   </head>
   <body>
     <style>
+      a{
+        text-decoration: none;
+        color: black;
+      }
       .container{
         display: flex;
         flex-direction: column;
@@ -51,9 +55,9 @@
         box-shadow: 10px 8px #000000;
       }
       .final{
-        font-size: 30px;
+        font-size: 40px;
         margin-top: 15px;
-        padding: 10px;
+        padding: 20px;
         border-radius: 25px;
         transition: all .5s;
         background-color: #FFEE8C;
@@ -76,7 +80,7 @@
         background-color: #DAB1DA;
         font-size: 25px;
         padding: 10px;
-        border-radius: 25px;
+        border-radius: 15px;
         transition: all .5s;
       }
       .contentCorrect:hover{
@@ -88,13 +92,62 @@
         background-color: #B5C7EB;
         font-size: 25px;
         padding: 10px;
-        border-radius: 25px;
+        border-radius: 15px;
         transition: all .5s;
       }
       .iwbCorrect:hover{
         transform: scale(1.05);
         box-shadow: 10px 8px #000000;
         cursor: pointer;
+      }
+      .correct{
+        background-color: #50C878;
+        font-size: 25px;
+        padding: 10px;
+        border-radius: 15px;
+        transition: all .5s;
+      }
+      .correct:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+      .partial{
+        background-color: #FFDE21;
+        font-size: 25px;
+        padding: 10px;
+        border-radius: 15px;
+        transition: all .5s;
+      }
+      .partial:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+      .incorrect{
+        background-color: #F8090D;
+        font-size: 25px;
+        padding: 10px;
+        border-radius: 15px;
+        transition: all .5s;
+      }
+      .incorrect:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+      .return{
+        font-size: 45px;
+        padding: 20px;
+        background-color: #B3EBF2;
+        margin-top: 50px;
+        border-radius: 25px;
+        transition: all .5s;
+      }
+      .return:hover{
+        transform: scale(1.05);
+        cursor: pointer;
+        box-shadow: 10px 8px #000000;
       }
     </style>
     <div class="container">
@@ -126,7 +179,7 @@
         <div class="incorrect" id="allIncorrect">Incorrect: 0</div>
       </div>
 
-      <a href="https://github.io">
+      <a href="https://hxespro.github.io/trivia/select.html">
         <div class="return">Battle Again</div>
       </a>
     </div>
