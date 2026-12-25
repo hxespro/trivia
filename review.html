@@ -270,30 +270,33 @@
     document.getElementById("incorrectTotal").textContent =
       `Incorrect: ${latestBattle.incorrect}`;
 
-    // 2. Calculate & update Content and In Which Book percentages
-    // 2. Calculate & update Content and In Which Book percentages by points earned
+    // 2. Calculate & update Content and In Which Book percentages (hide if 0 questions played)
+const contentEl = document.getElementById("contentCorrect");
 const contentQuestions = latestBattle.questions.filter(
   q => q.type && q.type.toLowerCase() === "content"
 );
-const contentPointsEarned = contentQuestions.reduce((sum, q) => sum + q.points, 0);
-const contentMaxPoints = contentQuestions.length * 5;
-const contentPercent = contentMaxPoints > 0
-  ? Math.round((contentPointsEarned / contentMaxPoints) * 100)
-  : 0;
 
+if (contentQuestions.length === 0) {
+  contentEl.style.display = "none";
+} else {
+  const contentPointsEarned = contentQuestions.reduce((sum, q) => sum + q.points, 0);
+  const contentPercent = Math.round((contentPointsEarned / (contentQuestions.length * 5)) * 100);
+  contentEl.textContent = `Content: ${contentPercent}%`;
+}
+
+const iwbEl = document.getElementById("iwbCorrect");
 const iwbQuestions = latestBattle.questions.filter(
   q => q.type && q.type.toLowerCase() === "in which book"
 );
-const iwbPointsEarned = iwbQuestions.reduce((sum, q) => sum + q.points, 0);
-const iwbMaxPoints = iwbQuestions.length * 5;
-const iwbPercent = iwbMaxPoints > 0
-  ? Math.round((iwbPointsEarned / iwbMaxPoints) * 100)
-  : 0;
 
-document.getElementById("contentCorrect").textContent =
-  `Content: ${contentPercent}%`;
-document.getElementById("iwbCorrect").textContent =
-  `In Which Book: ${iwbPercent}%`;
+if (iwbQuestions.length === 0) {
+  iwbEl.style.display = "none";
+} else {
+  const iwbPointsEarned = iwbQuestions.reduce((sum, q) => sum + q.points, 0);
+  const iwbPercent = Math.round((iwbPointsEarned / (iwbQuestions.length * 5)) * 100);
+  iwbEl.textContent = `In Which Book: ${iwbPercent}%`;
+}
+Use code with cauti
 
 
     // 3. Create a card for each question answered in the battle
