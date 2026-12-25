@@ -536,7 +536,7 @@ function loadQuestion() {
 
     answerText.textContent = "Click to reveal answer";
     answerText.classList.remove("fade");
-    answerBox.style.width = "160px";
+    answerBox.style.width = "180px";
     answerBox.style.height = "50px";
     answerRevealed = false;
     isAnswerAnimating = false;
@@ -596,18 +596,18 @@ document.querySelector(".answer").addEventListener("click", function() {
     setTimeout(function() {
         if (!answerRevealed) {
             answer.style.transition = "none";
-            answer.style.width = "310px";
+            answer.style.width = "340px";
             answer.style.height = "auto";
             text.textContent = q.answer;
 
             const targetHeight = Math.max(50, answer.scrollHeight) + "px";
 
-            answer.style.width = "160px";
+            answer.style.width = "180px";
             answer.style.height = "50px";
             answer.offsetHeight;
 
             answer.style.transition = "";
-            answer.style.width = "310px";
+            answer.style.width = "340px";
             answer.style.height = targetHeight;
 
             answerRevealed = true;
@@ -615,7 +615,7 @@ document.querySelector(".answer").addEventListener("click", function() {
             document.getElementById("bookauthor").textContent = q.author;
         } else {
             text.textContent = "Click to reveal answer";
-            answer.style.width = "160px";
+            answer.style.width = "180px";
             answer.style.height = "50px";
             answerRevealed = false;
         }
