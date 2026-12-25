@@ -85,7 +85,7 @@
       }
       .contentCorrect:hover{
         transform: scale(1.05);
-        box-shadow: 10px 8px #000000;
+        box-shadow: 6px 4px #000000;
         cursor: pointer;
       }
       .iwbCorrect{
@@ -97,7 +97,7 @@
       }
       .iwbCorrect:hover{
         transform: scale(1.05);
-        box-shadow: 10px 8px #000000;
+        box-shadow: 6px 4px #000000;
         cursor: pointer;
       }
       .correct{
@@ -109,7 +109,7 @@
       }
       .correct:hover{
         transform: scale(1.05);
-        box-shadow: 10px 8px #000000;
+        box-shadow: 6px 4px #000000;
         cursor: pointer;
       }
       .partial{
@@ -121,7 +121,7 @@
       }
       .partial:hover{
         transform: scale(1.05);
-        box-shadow: 10px 8px #000000;
+        box-shadow: 6px 4px #000000;
         cursor: pointer;
       }
       .incorrect{
@@ -133,7 +133,7 @@
       }
       .incorrect:hover{
         transform: scale(1.05);
-        box-shadow: 10px 8px #000000;
+        box-shadow: 6px 4px #000000;
         cursor: pointer;
       }
       .return{
@@ -148,6 +148,19 @@
         transform: scale(1.05);
         cursor: pointer;
         box-shadow: 10px 8px #000000;
+      }
+      .message{
+        background-color: #B3EBF2;
+        border-radius: 15px;
+        font-size: 30px;
+        paddng: 15px;
+        margin-top: 20px;
+        transition: all .5s;
+      }
+      .message:hover{
+        cursor: pointer;
+        box-shadow: 10px 8px #000000;
+        transform: scale(1.05);
       }
     </style>
     <div class="container">
@@ -172,6 +185,7 @@
         <div class="contentCorrect" id="allContent">Content: 0%</div>
         <div class="iwbCorrect" id="allIwb">In Which Book: 0%</div>
       </div>
+      <div class="message" id="message"></div>
       
       <div class="row">
         <div class="correct" id="allCorrect">Correct: 0</div>
@@ -183,5 +197,52 @@
         <div class="return">Battle Again</div>
       </a>
     </div>
+    <script>
+      const stats = JSON.parse(localStorage.getItem("allTimeStats"));
+
+      if (stats) {
+        const overallPct = stats.totalMaxPoints > 0
+          ? Math.round((stats.totalScore / stats.totalMaxPoints) * 100)
+          : 0;
+
+        const contentPct = stats.contentMaxPoints > 0
+          ? Math.round((stats.contentPoints / stats.contentMaxPoints) * 100)
+          : 0;
+
+        const iwbPct = stats.iwbMaxPoints > 0
+          ? Math.round((stats.iwbPoints / stats.iwbMaxPoints) * 100)
+          : 0;
+
+        document.getElementById("battlesPlayed").textContent = stats.battlesPlayed;
+        document.getElementById("lifetimeScore").textContent = `${stats.totalScore}/${stats.totalMaxPoints}`;
+        document.getElementById("lifetimePercent").textContent = `${overallPct}%`;
+
+        document.getElementById("allCorrect").textContent = `Correct: ${stats.correct}`;
+        document.getElementById("allPartial").textContent = `Partially Correct: ${stats.partial}`;
+        document.getElementById("allIncorrect").textContent = `Incorrect: ${stats.incorrect}`;
+
+        document.getElementById("allContent").textContent = `Content: ${contentPct}%`;
+        document.getElementById("allIwb").textContent = `In Which Book: ${iwbPct}%`;
+      }
+      
+
+      
+        }
+      });
+      let content = document.getElementById("allContent");
+      let iwb = document.getElementByID("allIwb");
+      if (content > iwb) {
+        document.getElementById("message").textContet = `You are great at memorizing those little details, but your recognition of where they came from could use a little help.`;
+      }
+      else if (iwb > content){
+        document.getElementById("message").textContet = `You are great at pattern awareness and recognition, but you should focus on memeorizing specific details.`;
+      }
+      else if (iwb === content){
+        document.getElementById("message").textContet = `You are quite a well-rounded OBOB player! Now, just focus on keeping up your skills and improving!`;
+      }
+      else{
+        document.getElementById("message").textContet = `Who knows how you are? You broke the game`;
+      }
+    </script>
   </body>
 </html>
