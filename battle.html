@@ -452,7 +452,7 @@ box-shadow: 10px 8px #000000;
  <script src="https://hxespro.github.io/trivia/questions.js"></script>
 
 <script>
-// 1. Read saved settings from localStorage (with safe defaults)
+// 1. Read saved settings from localStorage
 const savedBooks = JSON.parse(localStorage.getItem("selectedBooks")) || [];
 const savedType = localStorage.getItem("questionType") || "Both";
 const savedAmount = Number(localStorage.getItem("questionAmount")) || 8;
@@ -467,23 +467,20 @@ const matchingPool = allQuestions.filter(q => {
     return matchesBook && matchesDifficulty;
 });
 
-// Helper function to shuffle an array randomly
 function shuffle(array) {
     return array.sort(() => Math.random() - 0.5);
 }
 
 let questions = [];
 
-// 3. Build the final question list based on Question Type
+// 3. Build question list ("In Which Book" first half, "Content" second half if "Both")
 if (savedType.toLowerCase() === "both") {
     const halfAmount = Math.floor(savedAmount / 2);
-
     const iwbPool = shuffle(matchingPool.filter(q => q.type.toLowerCase() === "in which book"));
     const contentPool = shuffle(matchingPool.filter(q => q.type.toLowerCase() === "content"));
 
     const firstHalf = iwbPool.slice(0, halfAmount);
     const secondHalf = contentPool.slice(0, savedAmount - firstHalf.length);
-
     questions = [...firstHalf, ...secondHalf];
 } else {
     const singlePool = shuffle(
@@ -492,7 +489,7 @@ if (savedType.toLowerCase() === "both") {
     questions = singlePool.slice(0, savedAmount);
 }
 
-// 4. Battle state & tracking variables
+// 4. Battle state variables
 let currentQuestion = 0;
 let score = 0;
 let correctTotal = 0;
@@ -506,7 +503,6 @@ let started = false;
 let answerRevealed = false;
 let isTransitioning = false;
 let isAnswerAnimating = false;
-
 
 // LOAD QUESTION
 function loadQuestion() {
@@ -525,7 +521,6 @@ function loadQuestion() {
 
     let q = questions[currentQuestion];
 
-    // Hide book title & author on "In Which Book" questions so it doesn't give away the answer
     if (q.type.toLowerCase() === "in which book") {
         document.getElementById("booktitle").textContent = "In Which Book Question";
         document.getElementById("bookauthor").textContent = "";
@@ -536,18 +531,16 @@ function loadQuestion() {
 
     document.getElementById("question").textContent = q.question;
 
-    // Reset answer box cleanly to starting dimensions
     const answerBox = document.querySelector(".answer");
     const answerText = document.querySelector(".answerText");
 
     answerText.textContent = "Click to reveal answer";
     answerText.classList.remove("fade");
-    answerBox.style.width = "180px";
+    answerBox.style.width = "160px";
     answerBox.style.height = "50px";
     answerRevealed = false;
     isAnswerAnimating = false;
 
-    // Reset timer
     clearInterval(timerInterval);
     timeLeft = 15;
     started = false;
@@ -556,12 +549,11 @@ function loadQuestion() {
     timer.textContent = "00:15";
     timer.classList.remove("disappear");
 
-    // Smoothly bring back the Begin Timer button
     let beginButton = document.getElementById("beginButton");
     beginButton.classList.remove("hide");
 }
 
-// BEGIN TIMER (Hides Begin button, opens .query)
+// BEGIN TIMER
 document.getElementById("beginButton").addEventListener("click", function() {
     if (started || isTransitioning) return;
     started = true;
@@ -590,7 +582,7 @@ document.getElementById("beginButton").addEventListener("click", function() {
     }, 1000);
 });
 
-// REVEAL ANSWER (1. Text disappears -> 2. Box grows to exact height -> 3. Answer reappears)
+// REVEAL ANSWER
 document.querySelector(".answer").addEventListener("click", function() {
     if (questions.length === 0 || isTransitioning || isAnswerAnimating) return;
     isAnswerAnimating = true;
@@ -599,50 +591,44 @@ document.querySelector(".answer").addEventListener("click", function() {
     let text = answer.querySelector(".answerText");
     let q = questions[currentQuestion];
 
-    // STEP 1: Fade out current text (200ms)
     text.classList.add("fade");
 
     setTimeout(function() {
         if (!answerRevealed) {
-            // STEP 2A: Temporarily disable transitions to measure exact target height at 310px wide
             answer.style.transition = "none";
-            answer.style.width = "340px";
+            answer.style.width = "310px";
             answer.style.height = "auto";
             text.textContent = q.answer;
 
             const targetHeight = Math.max(50, answer.scrollHeight) + "px";
 
-            // Snap back to 160px x 50px while text is still invisible
-            answer.style.width = "180px";
+            answer.style.width = "160px";
             answer.style.height = "50px";
-            answer.offsetHeight; // force reflow
+            answer.offsetHeight;
 
-            // Re-enable transitions and animate smoothly to final dimensions
             answer.style.transition = "";
-            answer.style.width = "340px";
+            answer.style.width = "310px";
             answer.style.height = targetHeight;
 
             answerRevealed = true;
             document.getElementById("booktitle").textContent = q.title;
             document.getElementById("bookauthor").textContent = q.author;
         } else {
-            // STEP 2B: Shrink smoothly back to button size
             text.textContent = "Click to reveal answer";
-            answer.style.width = "180px";
+            answer.style.width = "160px";
             answer.style.height = "50px";
             answerRevealed = false;
         }
 
-        // STEP 3: Wait for box to finish resizing (350ms), then fade text back in
         setTimeout(function() {
             text.classList.remove("fade");
             isAnswerAnimating = false;
-        }, 750);
+        }, 450);
 
     }, 200);
 });
 
-// SHOW CUSTOM RESULTS SCREEN & SAVE LATEST GAME
+// SHOW RESULTS & SAVE BOTH latestBattle AND allTimeStats
 function showResults() {
     const maxPoints = questions.length * 5;
     const scoreDisplay = document.getElementById("finalScoreDisplay");
@@ -667,6 +653,7 @@ function showResults() {
         message.textContent = "Come back once you've read the books.";
     }
 
+    // Save latestBattle (for review.html)
     const latestGame = {
         date: new Date().toLocaleDateString(),
         score: score,
@@ -678,11 +665,45 @@ function showResults() {
     };
     localStorage.setItem("latestBattle", JSON.stringify(latestGame));
 
+    // Calculate Content & In Which Book points from this battle
+    const contentQs = battleHistory.filter(q => q.type && q.type.toLowerCase() === "content");
+    const contentPointsThisBattle = contentQs.reduce((sum, q) => sum + q.points, 0);
+
+    const iwbQs = battleHistory.filter(q => q.type && q.type.toLowerCase() === "in which book");
+    const iwbPointsThisBattle = iwbQs.reduce((sum, q) => sum + q.points, 0);
+
+    // Update allTimeStats (for stats.html)
+    const allTimeStats = JSON.parse(localStorage.getItem("allTimeStats")) || {
+        battlesPlayed: 0,
+        totalScore: 0,
+        totalMaxPoints: 0,
+        correct: 0,
+        partial: 0,
+        incorrect: 0,
+        contentPoints: 0,
+        contentMaxPoints: 0,
+        iwbPoints: 0,
+        iwbMaxPoints: 0
+    };
+
+    allTimeStats.battlesPlayed += 1;
+    allTimeStats.totalScore += score;
+    allTimeStats.totalMaxPoints += maxPoints;
+    allTimeStats.correct += correctTotal;
+    allTimeStats.partial += partialTotal;
+    allTimeStats.incorrect += incorrectTotal;
+    allTimeStats.contentPoints += contentPointsThisBattle;
+    allTimeStats.contentMaxPoints += contentQs.length * 5;
+    allTimeStats.iwbPoints += iwbPointsThisBattle;
+    allTimeStats.iwbMaxPoints += iwbQs.length * 5;
+
+    localStorage.setItem("allTimeStats", JSON.stringify(allTimeStats));
+
     document.querySelector(".everything").style.display = "none";
     document.getElementById("resultsScreen").style.display = "flex";
 }
 
-// ADVANCE TO NEXT QUESTION (Records result, closes .query FIRST, then loads next question)
+// ADVANCE TO NEXT QUESTION
 function goToNextQuestion(pointsEarned) {
     if (questions.length === 0 || isTransitioning) return;
     isTransitioning = true;
@@ -714,33 +735,26 @@ function goToNextQuestion(pointsEarned) {
 
     currentQuestion++;
 
-    // Step 1: Collapse .query smoothly first
     document.querySelector(".query").classList.remove("show");
 
-    // Step 2: Wait for .query to finish closing, then swap question and bring back Begin Timer
-    setTimeout(function() {
-        if (currentQuestion >= questions.length) {
-            showResults();
-        } else {
-            loadQuestion();
-        }
-        isTransitioning = false;
-    }, 350);
+setTimeout(function() {
+if (currentQuestion >= questions.length) {
+showResults();
+} else {
+loadQuestion();
 }
-
+isTransitioning = false;
+}, 350);
+}
 document.querySelector(".correct").addEventListener("click", function() {
-    goToNextQuestion(5);
+goToNextQuestion(5);
 });
-
 document.querySelector(".partial").addEventListener("click", function() {
-    goToNextQuestion(3);
+goToNextQuestion(3);
 });
-
 document.querySelector(".incorrect").addEventListener("click", function() {
-    goToNextQuestion(0);
+goToNextQuestion(0);
 });
-
-// LOAD FIRST QUESTION
 loadQuestion();
 </script>
 
