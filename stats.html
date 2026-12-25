@@ -2,5 +2,133 @@
   <head>
     <title>Emmett's OBOB-Stats</title>
   </head>
-  
+  <body>
+    <style>
+      .container{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .hello{
+        font-size: 60px;
+        background-color: #B3EBF2;
+        padding: 15px;
+        border-radius: 25px;
+        transition: all .5s;
+        margin-top: 20px;
+      }
+      .hello:hover{
+        cursor: pointer;
+        box-shadow: 10px 8px #000000;
+        transform: scale(1.05);
+      }
+      .scoreboard {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        margin-top: 50px;
+      }
+      .stat-group {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .assistant{
+        font-size: 40px;
+        background-color: #B3EBF2;
+        padding: 10px;
+        border-radius: 25px;
+        transition: all .5s;
+      }
+      .assistant:hover{
+        transform: scale(1.05);
+        cursor: pointer;
+        box-shadow: 10px 8px #000000;
+      }
+      .final{
+        font-size: 30px;
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 25px;
+        transition: all .5s;
+        background-color: #FFEE8C;
+      }
+      .final:hover{
+        cursor: pointer;
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+      }
+      .row {
+        margin-top: 35px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+      }
+      .contentCorrect{
+        background-color: #DAB1DA;
+        font-size: 25px;
+        padding: 10px;
+        border-radius: 25px;
+        transition: all .5s;
+      }
+      .contentCorrect:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+      .iwbCorrect{
+        background-color: #B5C7EB;
+        font-size: 25px;
+        padding: 10px;
+        border-radius: 25px;
+        transition: all .5s;
+      }
+      .iwbCorrect:hover{
+        transform: scale(1.05);
+        box-shadow: 10px 8px #000000;
+        cursor: pointer;
+      }
+    </style>
+    <div class="container">
+      <div class="hello">Your Stats</div>
+      
+      <div class="scoreboard">
+        <div class="stat-group">
+          <div class="assistant">Battles Played:</div>
+          <div class="final" id="battlesPlayed">0</div>
+        </div>
+        <div class="stat-group">
+          <div class="assistant">Total Score:</div>
+          <div class="final" id="lifetimeScore">0/0</div>
+        </div>
+        <div class="stat-group">
+          <div class="assistant">Overall Percentage:</div>
+          <div class="final" id="lifetimePercent">0%</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="contentCorrect" id="allContent">Content: 0%</div>
+        <div class="iwbCorrect" id="allIwb">In Which Book: 0%</div>
+      </div>
+      
+      <div class="row">
+        <div class="correct" id="allCorrect">Correct: 0</div>
+        <div class="partial" id="allPartial">Partially Correct: 0</div>
+        <div class="incorrect" id="allIncorrect">Incorrect: 0</div>
+      </div>
+
+      <a href="https://github.io">
+        <div class="return">Battle Again</div>
+      </a>
+    </div>
+  </body>
 </html>
