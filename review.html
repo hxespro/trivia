@@ -254,17 +254,15 @@
   const latestBattle = JSON.parse(localStorage.getItem("latestBattle"));
 
   if (latestBattle) {
-    const totalQuestions = latestBattle.questions.length;
-    const percent = latestBattle.maxPoints > 0
-  ? Math.round((latestBattle.score / latestBattle.maxPoints) * 100)
-  : 0;
+    // 1. Update overall score, percentage, and Correct / Partial / Incorrect pills
+    const overallPercent = latestBattle.maxPoints > 0
+      ? Math.round((latestBattle.score / latestBattle.maxPoints) * 100)
+      : 0;
 
-
-
-    // 1. Update overall score and Correct / Partial / Incorrect pills
     document.getElementById("finalScore").textContent =
       `${latestBattle.score}/${latestBattle.maxPoints}`;
-    document.getElementById("questionScore").textContent = `${percent}%`;
+    document.getElementById("questionScore").textContent =
+      `${overallPercent}%`;
     document.getElementById("correctTotal").textContent =
       `Correct: ${latestBattle.correct}`;
     document.getElementById("partialTotal").textContent =
@@ -272,13 +270,16 @@
     document.getElementById("incorrectTotal").textContent =
       `Incorrect: ${latestBattle.incorrect}`;
 
-    // 2. Calculate & update Content and In Which Book totals
+    // 2. Calculate & update Content and In Which Book percentages
     const contentQuestions = latestBattle.questions.filter(
       q => q.type && q.type.toLowerCase() === "content"
     );
     const contentCorrectCount = contentQuestions.filter(
       q => q.status === "Correct"
     ).length;
+    const contentPercent = contentQuestions.length > 0
+      ? Math.round((contentCorrectCount / contentQuestions.length) * 100)
+      : 0;
 
     const iwbQuestions = latestBattle.questions.filter(
       q => q.type && q.type.toLowerCase() === "in which book"
@@ -286,11 +287,14 @@
     const iwbCorrectCount = iwbQuestions.filter(
       q => q.status === "Correct"
     ).length;
+    const iwbPercent = iwbQuestions.length > 0
+      ? Math.round((iwbCorrectCount / iwbQuestions.length) * 100)
+      : 0;
 
     document.getElementById("contentCorrect").textContent =
-      `Content: ${contentCorrectCount}/${contentQuestions.length}`;
+      `Content: ${contentPercent}%`;
     document.getElementById("iwbCorrect").textContent =
-      `In Which Book: ${iwbCorrectCount}/${iwbQuestions.length}`;
+      `In Which Book: ${iwbPercent}%`;
 
     // 3. Create a card for each question answered in the battle
     const questionList = document.getElementById("questionList");
@@ -332,6 +336,7 @@
       : "↓ Your Question Breakdown ↓";
   });
 </script>
+
 
 
 
