@@ -153,7 +153,7 @@
         background-color: #B3EBF2;
         border-radius: 15px;
         font-size: 30px;
-        paddng: 15px;
+        padding: 15px;
         margin-top: 20px;
         transition: all .5s;
       }
@@ -223,26 +223,25 @@
 
         document.getElementById("allContent").textContent = `Content: ${contentPct}%`;
         document.getElementById("allIwb").textContent = `In Which Book: ${iwbPct}%`;
+        
+        
+      if (contentPct > iwbPct) {
+        document.getElementById("message").textContent = `You are great at memorizing those little details, but your recognition of where they came from could use a little help.`;
+      }
+      else if (iwbPct > contentPct){
+        document.getElementById("message").textContent = `You are great at pattern awareness and recognition, but you should focus on memorizing specific details.`;
+      }
+      else if (iwbPct === contentPct && iwbPct > 0 && contentPct > 0){
+        document.getElementById("message").textContent = `You are quite a well-rounded OBOB player! Now, just focus on keeping up your skills and improving!`;
+      }
+      else {
+        document.getElementById("message").textContent = `Try playing a few games and come back to see how you are doing!`;
+      }
       }
       
 
       
-        }
-      });
-      let content = document.getElementById("allContent");
-      let iwb = document.getElementByID("allIwb");
-      if (content > iwb) {
-        document.getElementById("message").textContet = `You are great at memorizing those little details, but your recognition of where they came from could use a little help.`;
-      }
-      else if (iwb > content){
-        document.getElementById("message").textContet = `You are great at pattern awareness and recognition, but you should focus on memeorizing specific details.`;
-      }
-      else if (iwb === content){
-        document.getElementById("message").textContet = `You are quite a well-rounded OBOB player! Now, just focus on keeping up your skills and improving!`;
-      }
-      else{
-        document.getElementById("message").textContet = `Who knows how you are? You broke the game`;
-      }
+      
     </script>
   </body>
 </html>
