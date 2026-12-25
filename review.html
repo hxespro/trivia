@@ -271,30 +271,30 @@
       `Incorrect: ${latestBattle.incorrect}`;
 
     // 2. Calculate & update Content and In Which Book percentages
-    const contentQuestions = latestBattle.questions.filter(
-      q => q.type && q.type.toLowerCase() === "content"
-    );
-    const contentCorrectCount = contentQuestions.filter(
-      q => q.status === "Correct"
-    ).length;
-    const contentPercent = contentQuestions.length > 0
-      ? Math.round((contentCorrectCount / contentQuestions.length) * 100)
-      : 0;
+    // 2. Calculate & update Content and In Which Book percentages by points earned
+const contentQuestions = latestBattle.questions.filter(
+  q => q.type && q.type.toLowerCase() === "content"
+);
+const contentPointsEarned = contentQuestions.reduce((sum, q) => sum + q.points, 0);
+const contentMaxPoints = contentQuestions.length * 5;
+const contentPercent = contentMaxPoints > 0
+  ? Math.round((contentPointsEarned / contentMaxPoints) * 100)
+  : 0;
 
-    const iwbQuestions = latestBattle.questions.filter(
-      q => q.type && q.type.toLowerCase() === "in which book"
-    );
-    const iwbCorrectCount = iwbQuestions.filter(
-      q => q.status === "Correct"
-    ).length;
-    const iwbPercent = iwbQuestions.length > 0
-      ? Math.round((iwbCorrectCount / iwbQuestions.length) * 100)
-      : 0;
+const iwbQuestions = latestBattle.questions.filter(
+  q => q.type && q.type.toLowerCase() === "in which book"
+);
+const iwbPointsEarned = iwbQuestions.reduce((sum, q) => sum + q.points, 0);
+const iwbMaxPoints = iwbQuestions.length * 5;
+const iwbPercent = iwbMaxPoints > 0
+  ? Math.round((iwbPointsEarned / iwbMaxPoints) * 100)
+  : 0;
 
-    document.getElementById("contentCorrect").textContent =
-      `Content: ${contentPercent}%`;
-    document.getElementById("iwbCorrect").textContent =
-      `In Which Book: ${iwbPercent}%`;
+document.getElementById("contentCorrect").textContent =
+  `Content: ${contentPercent}%`;
+document.getElementById("iwbCorrect").textContent =
+  `In Which Book: ${iwbPercent}%`;
+
 
     // 3. Create a card for each question answered in the battle
     const questionList = document.getElementById("questionList");
