@@ -223,7 +223,8 @@
       <div class="title">Battle Review</div>
       <div class="assistant">Your Final Score:</div>
       <div class="final" id="finalScore">0/0</div>
-    
+      <div class="assistant" id="questionsGot" style="margin-top: 15px; font-size: 28px;">Correct/Partial Questions:</div>
+      <div class="final" id="questionScore">0/0</div>
       <div class="row">
         <div class="correct" id="correctTotal">Correct: 0</div>
         <div class="partial" id="partialTotal">Partially Correct: 0</div>
@@ -239,14 +240,21 @@
       </div>
       </div>
       <a href="https://hxespro.github.io/trivia/select.html"><div class="return">Battle Again</div></a>
+      <a href="https://hxespro.github.io/trivia/stats.html"><div class="return" style="margin-top: 15px;">All-Time Stats</div></a>
     </div>
 <script>
   const latestBattle = JSON.parse(localStorage.getItem("latestBattle"));
 
   if (latestBattle) {
+    const totalQuestions = latestBattle.questions.length;
+
+
+
     // 1. Update overall score and Correct / Partial / Incorrect pills
     document.getElementById("finalScore").textContent =
       `${latestBattle.score}/${latestBattle.maxPoints}`;
+    document.getElementById("questionScore").textContent =
+  `${latestBattle.correct + latestBattle.partial}/${totalQuestions}`;
     document.getElementById("correctTotal").textContent =
       `Correct: ${latestBattle.correct}`;
     document.getElementById("partialTotal").textContent =
